@@ -403,7 +403,7 @@
  		this.maskSignature = signature;
  
  		if (this.balancer && LyricLineBase.wordSegmenter) {
-@@ -625,16 +648,95 @@
+@@ -625,21 +648,107 @@
  			);
  		}
  
@@ -502,10 +502,24 @@
 +			animator.apply();
 +			this.maskAnimators.push(animator);
 +		}
++		// 重建后立即按播放进度初始化遮罩，避免不活跃行只挂上 0 进度
++		const maskTime = this.lyricPlayer.getCurrentTime();
++		const maskPlaying = this.lyricPlayer.getIsPlaying?.() ?? true;
++		const maskRelative = clampPositive(maskTime - this.lyricLine.startTime);
++		for (const animator of this.maskAnimators) {
++			animator.setCurrentTime(maskRelative, maskPlaying);
++		}
++
  		this.brightness.sync(true);
  
  		if (this.isEnabled) {
-@@ -658,10 +760,7 @@
+-			const isPlayerRunning = this.lyricPlayer.getIsPlaying?.() ?? true;
+-			this.enable(this.lyricPlayer.getCurrentTime(), isPlayerRunning);
++			this.enable(maskTime, maskPlaying);
+ 		}
+ 
+ 		return true;
+@@ -658,10 +767,7 @@
  		}
  
  		this.renderMode = mode;
@@ -517,7 +531,7 @@
  	}
  
  	override setTransform(
-@@ -728,9 +827,10 @@
+@@ -728,9 +834,10 @@
  	 * 此时无法立刻测量出有效几何信息，只能待元素重新回到文档后重建。
  	 */
  	private invalidateMask(): void {

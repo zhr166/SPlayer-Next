@@ -737,11 +737,18 @@ export class LyricLineEl extends LyricLineBase {
 			animator.apply();
 			this.maskAnimators.push(animator);
 		}
+		// 重建后立即按播放进度初始化遮罩，避免不活跃行只挂上 0 进度
+		const maskTime = this.lyricPlayer.getCurrentTime();
+		const maskPlaying = this.lyricPlayer.getIsPlaying?.() ?? true;
+		const maskRelative = clampPositive(maskTime - this.lyricLine.startTime);
+		for (const animator of this.maskAnimators) {
+			animator.setCurrentTime(maskRelative, maskPlaying);
+		}
+
 		this.brightness.sync(true);
 
 		if (this.isEnabled) {
-			const isPlayerRunning = this.lyricPlayer.getIsPlaying?.() ?? true;
-			this.enable(this.lyricPlayer.getCurrentTime(), isPlayerRunning);
+			this.enable(maskTime, maskPlaying);
 		}
 
 		return true;
