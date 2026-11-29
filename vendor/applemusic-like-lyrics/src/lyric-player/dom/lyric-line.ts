@@ -57,6 +57,8 @@ export class LyricLineEl extends LyricLineBase {
 	 * 输入未变时跳过重建流程，避免首次显示后触发的尺寸回调导致刚生成的遮罩被冗余销毁与重复构建
 	 */
 	private maskSignature = "";
+	/** 独立遮罩首次布局后的补测次数 */
+	private maskDeferredChecks = 0;
 	/** 上次接收到的行尺寸，用于在尺寸未变化时跳过冗余的二次测量 */
 	private lastLineSize?: [number, number];
 
@@ -594,6 +596,11 @@ export class LyricLineEl extends LyricLineBase {
 		let signature = `${this.splittedWords.length}|${this.lyricLine.startTime}|${maxEndTime}|${containerWidth}|${this.lyricPlayer.getWordFadeWidth()}|${this.lyricPlayer.supportMaskImage ? 1 : 0}|${this.lyricPlayer._getIsNonDynamic() ? 1 : 0}|${independent ? 1 : 0}|${hookLine.__amllDisableWordHighlight === true ? 1 : 0}`;
 		for (const word of this.splittedWords) {
 			signature += `|${word.width},${word.height},${word.padding}`;
+			// 独立遮罩使用自身副本的尺寸，初次布局时副本可能尚未测得有效宽度；
+			// 把这些尺寸纳入签名，布局稳定后才能触发一次重建
+			if (word.mainMaskElement || word.romanMaskElement) {
+				signature += `|${word.mainMaskElement?.clientWidth ?? -1},${word.romanMaskElement?.clientWidth ?? -1}`;
+			}
 		}
 		return signature;
 	}
@@ -718,6 +725,13 @@ export class LyricLineEl extends LyricLineBase {
 				animator.apply();
 				this.maskAnimators.push(animator);
 			}
+			// 窗口化首次构建时副本可能还没完成布局，下一帧再量一次；最多补测两次
+			if (this.maskDeferredChecks < 2) {
+				this.maskDeferredChecks++;
+				requestAnimationFrame(() => {
+					if (this.element.isConnected) this.updateMaskImageSync();
+				});
+			}
 		} else {
 			const animator = createLineMaskAnimator(this.splittedWords, context);
 			animator.apply();
@@ -816,6 +830,7 @@ export class LyricLineEl extends LyricLineBase {
 		for (const animator of this.maskAnimators) animator.dispose();
 		this.maskAnimators = [];
 		this.maskSignature = "";
+		this.maskDeferredChecks = 0;
 		this.lastLineSize = undefined;
 	}
 

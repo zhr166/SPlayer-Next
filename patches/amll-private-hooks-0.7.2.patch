@@ -18,7 +18,16 @@
  	/**
  	 * 亮层与均匀副本
  	 *
-@@ -81,9 +83,7 @@
+@@ -55,6 +57,8 @@
+ 	 * 输入未变时跳过重建流程，避免首次显示后触发的尺寸回调导致刚生成的遮罩被冗余销毁与重复构建
+ 	 */
+ 	private maskSignature = "";
++	/** 独立遮罩首次布局后的补测次数 */
++	private maskDeferredChecks = 0;
+ 	/** 上次接收到的行尺寸，用于在尺寸未变化时跳过冗余的二次测量 */
+ 	private lastLineSize?: [number, number];
+ 
+@@ -81,9 +85,7 @@
  		},
  	) {
  		super();
@@ -29,7 +38,7 @@
  		this.lineHasRomanWords = this.lyricLine.words.some(
  			(word) => (word.romanWord?.trim().length ?? 0) > 0,
  		);
-@@ -103,10 +103,7 @@
+@@ -103,10 +105,7 @@
  		const roman = this.element.children[2] as HTMLDivElement;
  		main.setAttribute("class", styles.lyricMainLine);
  		main.dataset.amllRole = "main";
@@ -41,7 +50,7 @@
  		trans.setAttribute("class", styles.lyricSubLine);
  		trans.dataset.amllRole = "translation";
  		roman.setAttribute("class", styles.lyricSubLine);
-@@ -127,9 +124,7 @@
+@@ -127,9 +126,7 @@
  		this.element.classList.add(styles.active);
  		const main = this.element.children[0] as HTMLDivElement;
  
@@ -52,7 +61,7 @@
  
  		for (const word of this.splittedWords) {
  			for (const a of word.elementAnimations) {
-@@ -137,14 +132,13 @@
+@@ -137,14 +134,13 @@
  				a.playbackRate = 1;
  
  				const timing = a.effect?.getComputedTiming();
@@ -69,7 +78,7 @@
  
  		main.classList.add(styles.active);
  	}
-@@ -189,7 +183,7 @@
+@@ -189,7 +185,7 @@
  			}
  		}
  
@@ -78,7 +87,7 @@
  		main.classList.remove(styles.active);
  	}
  
-@@ -201,21 +195,15 @@
+@@ -201,21 +197,15 @@
  			for (const a of word.elementAnimations) {
  				if (
  					!this.lastWord ||
@@ -104,7 +113,7 @@
  	}
  
  	async pause(): Promise<void> {
-@@ -225,7 +213,7 @@
+@@ -225,7 +215,7 @@
  				a.pause();
  			}
  		}
@@ -113,7 +122,7 @@
  	}
  
  	getLine(): LyricLine {
-@@ -237,7 +225,7 @@
+@@ -237,7 +227,7 @@
  		if (!this.built) {
  			this.rebuildElement();
  			this.built = true;
@@ -122,7 +131,7 @@
  			// 遮罩曾随元素重建而释放，重新进入渲染范围时需重新构建
  			this.updateMaskImageSync();
  		}
-@@ -279,7 +267,11 @@
+@@ -279,7 +269,11 @@
  			return;
  		}
  
@@ -135,7 +144,7 @@
  		main.innerHTML = "";
  
  		let previousText = "";
-@@ -308,16 +300,11 @@
+@@ -308,16 +302,11 @@
  	}
  
  	private getRubyCharCount(word: LyricWord) {
@@ -154,7 +163,7 @@
  	}
  
  	private createWord(
-@@ -328,9 +315,20 @@
+@@ -328,9 +317,20 @@
  		const mainWordEl = document.createElement("span");
  		const subElements: HTMLSpanElement[] = [];
  		const romanWord = word.romanWord?.trim() ?? "";
@@ -178,7 +187,7 @@
  		const wordTextContainer = this.lineHasRubyWords
  			? document.createElement("span")
  			: wordContainer;
-@@ -350,8 +348,8 @@
+@@ -350,8 +350,8 @@
  			wordContainer.classList.add(styles.wordBody);
  			wordTextContainer.classList.add(styles.rubyBaseWord);
  			wordContainer.appendChild(wordTextContainer);
@@ -189,7 +198,7 @@
  		}
  
  		const displayWord = word.word;
-@@ -360,9 +358,7 @@
+@@ -360,9 +360,7 @@
  			mainWordEl.classList.add(styles.emphasize);
  			const trimmedWord = displayWord.trim();
  
@@ -200,7 +209,7 @@
  			for (const { segment, index } of textGraphemes(trimmedWord)) {
  				const charEl = document.createElement("span");
  				charEl.textContent = segment;
-@@ -375,12 +371,7 @@
+@@ -375,12 +373,7 @@
  		} else {
  			if (this.lineHasRomanWords) {
  				const wordEl = document.createElement("span");
@@ -214,7 +223,7 @@
  				wordTextContainer.appendChild(wordEl);
  			} else if (romanWord.length === 0) {
  				appendTextWithAutospace(
-@@ -392,16 +383,26 @@
+@@ -392,16 +385,26 @@
  			}
  		}
  
@@ -243,7 +252,7 @@
  			subElements: subElements,
  			elementAnimations: shouldEmphasize
  				? []
-@@ -410,6 +411,20 @@
+@@ -410,6 +413,20 @@
  							word: floatWord,
  							lineStartTime: this.lyricLine.startTime,
  							isBG: this.lyricLine.isBG,
@@ -264,7 +273,7 @@
  						}),
  					],
  			width: 0,
-@@ -453,16 +468,22 @@
+@@ -453,16 +470,22 @@
  			} as LyricWord,
  		);
  
@@ -294,7 +303,7 @@
  			wrapperWordEl.classList.add(styles.textAutospaceBefore);
  		}
  
-@@ -477,10 +498,7 @@
+@@ -477,10 +500,7 @@
  			}
  
  			const realWord = this.createWord(word, emp, emp ? merged : word);
@@ -306,7 +315,7 @@
  				realWord.mainElement.classList.add(styles.textAutospaceBefore);
  			}
  			previousWord = word.word;
-@@ -495,15 +513,11 @@
+@@ -495,15 +515,11 @@
  
  		if (emp && this.splittedWords.length > 0) {
  			const lastWordOfChunk = this.splittedWords[this.splittedWords.length - 1];
@@ -324,7 +333,7 @@
  
  			lastWordOfChunk.elementAnimations.push(
  				...createEmphasizeAnimation({
-@@ -524,7 +538,7 @@
+@@ -524,7 +540,7 @@
  
  	override onLineSizeChange(size: [number, number]): void {
  		if (
@@ -333,7 +342,7 @@
  			this.lastLineSize &&
  			this.lastLineSize[0] === size[0] &&
  			this.lastLineSize[1] === size[1]
-@@ -532,8 +546,7 @@
+@@ -532,8 +548,7 @@
  			return;
  		}
  
@@ -343,7 +352,7 @@
  		this.lastLineSize = [size[0], size[1]];
  
  		if (isInitialObservation) {
-@@ -547,9 +560,7 @@
+@@ -547,9 +562,7 @@
  		if (words.length === 0) return;
  
  		const firstEl = words[0].mainElement;
@@ -354,7 +363,7 @@
  
  		for (const word of words) {
  			const el = word.mainElement;
-@@ -569,13 +580,18 @@
+@@ -569,15 +582,25 @@
  	 * @param containerWidth 换行平衡所使用的容器可用宽度
  	 * @param maxEndTime 遮罩动画时间轴的结束时间
  	 */
@@ -377,8 +386,15 @@
 +		let signature = `${this.splittedWords.length}|${this.lyricLine.startTime}|${maxEndTime}|${containerWidth}|${this.lyricPlayer.getWordFadeWidth()}|${this.lyricPlayer.supportMaskImage ? 1 : 0}|${this.lyricPlayer._getIsNonDynamic() ? 1 : 0}|${independent ? 1 : 0}|${hookLine.__amllDisableWordHighlight === true ? 1 : 0}`;
  		for (const word of this.splittedWords) {
  			signature += `|${word.width},${word.height},${word.padding}`;
++			// 独立遮罩使用自身副本的尺寸，初次布局时副本可能尚未测得有效宽度；
++			// 把这些尺寸纳入签名，布局稳定后才能触发一次重建
++			if (word.mainMaskElement || word.romanMaskElement) {
++				signature += `|${word.mainMaskElement?.clientWidth ?? -1},${word.romanMaskElement?.clientWidth ?? -1}`;
++			}
  		}
-@@ -613,7 +629,7 @@
+ 		return signature;
+ 	}
+@@ -613,7 +636,7 @@
  
  		// 若输入未发生变更，则直接复用现有动画。由于销毁并重建逐词动画是该调用路径上性能开销最高的操作，
  		// 且首次显示后的尺寸监听回调所传入的参数与初次完全相同，因此复用机制可避免不必要的重建。
@@ -387,7 +403,7 @@
  		this.maskSignature = signature;
  
  		if (this.balancer && LyricLineBase.wordSegmenter) {
-@@ -625,16 +641,88 @@
+@@ -625,16 +648,95 @@
  			);
  		}
  
@@ -474,6 +490,13 @@
 +				animator.apply();
 +				this.maskAnimators.push(animator);
 +			}
++			// 窗口化首次构建时副本可能还没完成布局，下一帧再量一次；最多补测两次
++			if (this.maskDeferredChecks < 2) {
++				this.maskDeferredChecks++;
++				requestAnimationFrame(() => {
++					if (this.element.isConnected) this.updateMaskImageSync();
++				});
++			}
 +		} else {
 +			const animator = createLineMaskAnimator(this.splittedWords, context);
 +			animator.apply();
@@ -482,7 +505,7 @@
  		this.brightness.sync(true);
  
  		if (this.isEnabled) {
-@@ -658,10 +746,7 @@
+@@ -658,10 +760,7 @@
  		}
  
  		this.renderMode = mode;
@@ -494,7 +517,7 @@
  	}
  
  	override setTransform(
-@@ -728,8 +813,8 @@
+@@ -728,9 +827,10 @@
  	 * 此时无法立刻测量出有效几何信息，只能待元素重新回到文档后重建。
  	 */
  	private invalidateMask(): void {
@@ -503,8 +526,10 @@
 +		for (const animator of this.maskAnimators) animator.dispose();
 +		this.maskAnimators = [];
  		this.maskSignature = "";
++		this.maskDeferredChecks = 0;
  		this.lastLineSize = undefined;
  	}
+ 
 --- a/vendor/applemusic-like-lyrics/src/lyric-player/dom/animation/float/index.ts
 +++ b/vendor/applemusic-like-lyrics/src/lyric-player/dom/animation/float/index.ts
 @@ -20,6 +20,7 @@
