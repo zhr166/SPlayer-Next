@@ -163,7 +163,8 @@
       "silent-input": "没有采集到声音，请检查音频输出",
       "network": "匹配服务不可用，请稍后重试",
       "afp-unavailable": "音频指纹库不可用",
-      "unknown": "识别失败，请重试"
+      "unknown": "识别失败，请重试",
+      "silent-system-mac": "未采集到系统声音。请确认其他应用正在播放，并在系统设置的「隐私与安全性」中允许 SPlayer 录制系统音频"
     }
   },
   "comments": {
@@ -887,6 +888,26 @@
       "riskTip": "上传操作可能会导致账号被风控，请谨慎使用。上传完成后云端需要一段时间进行匹配，可稍后再刷新查看",
       "error": "上传失败",
       "errorWithCode": "上传失败（{code}）"
+    },
+    "match": {
+      "action": "歌曲信息纠错",
+      "title": "云盘歌曲信息纠错",
+      "sourceId": "原歌曲 ID",
+      "targetId": "匹配的 ID",
+      "targetIdPlaceholder": "请输入要匹配的歌曲 ID",
+      "verify": "验证",
+      "verified": "验证成功",
+      "confirm": "确认纠正",
+      "inputRequired": "请输入要匹配的歌曲 ID",
+      "invalidId": "请输入有效的数字歌曲 ID",
+      "notFound": "未找到该歌曲，请重试",
+      "verifySuccess": "验证成功",
+      "verifyFailed": "验证失败，请重试",
+      "needLogin": "请先登录网易云账号",
+      "sameId": "与原歌曲 ID 一致，无需纠正",
+      "needVerify": "歌曲未通过验证，请先点击验证",
+      "success": "歌曲信息纠正成功",
+      "failed": "纠正失败，请重试"
     }
   },
   "history": {
@@ -1118,7 +1139,8 @@
       "playbackTransition": "播放过渡",
       "softwareAnimations": "过渡与动画",
       "fullPlayer": "播放器",
-      "playerBackground": "播放器背景"
+      "playerBackground": "播放器背景",
+      "lyricExtensions": "歌词扩展"
     },
     "about": {
       "checkUpdate": "检查更新",
@@ -2931,6 +2953,33 @@
       "marqueeScroll": {
         "label": "文字滚动"
       }
+    },
+    "desktopLyricOrientation": {
+      "label": "排列方向",
+      "description": "切换桌面歌词横排或竖排显示",
+      "horizontal": "横排",
+      "vertical": "竖排"
+    },
+    "playerBgTitaniumPaletteAlgorithm": {
+      "label": "取色算法",
+      "auto": "自动择优（K-Means / 八叉树）",
+      "kmeans": "K-Means",
+      "octtree": "八叉树"
+    },
+    "playerBgTitaniumDithering": {
+      "label": "抖动",
+      "description": "叠加极弱噪声消除颗粒产生的色带"
+    },
+    "enableLocalLyricOverride": {
+      "label": "启用本地歌词库",
+      "description": "从指定目录按歌曲元信息或文件名中的歌曲 ID 匹配歌词文件，命中后优先于在线歌词"
+    },
+    "localLyricRepoDirs": {
+      "label": "歌词库目录",
+      "description": "选择存放歌词文件的目录（支持 .ttml / .lrc / .lys / .ass / .srt），递归按元信息匹配，或命名为「歌曲ID.后缀」/「任意前缀.歌曲ID.后缀」匹配在线音乐平台歌曲 ID",
+      "choose": "添加目录",
+      "clear": "移除",
+      "unset": "尚未添加目录"
     }
   },
   "collection": {
@@ -3058,7 +3107,8 @@
     "TAG_WRITE_FAILED": "写入标签失败",
     "MAX_CONSECUTIVE_FAILURES": "连续播放失败次数过多",
     "UNKNOWN": "操作失败",
-    "PERMISSION_DENIED": "当前账号没有执行此操作的权限"
+    "PERMISSION_DENIED": "当前账号没有执行此操作的权限",
+    "PLAYBACK_FAILED": "暂时无法继续播放"
   },
   "tagEditor": {
     "title": "编辑元数据",

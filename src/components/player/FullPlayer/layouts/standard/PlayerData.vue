@@ -4,7 +4,6 @@ import type { SSelectOption } from "@/components/ui/SSelect.vue";
 import type { QualityLevel } from "@/utils/quality";
 import { useLyricTrackManagerDialog } from "@/composables/useLyricTrackManagerDialog";
 import { useMotionCoverManagerDialog } from "@/composables/useMotionCoverManagerDialog";
-import ExplicitTag from "@/components/list/ExplicitTag.vue";
 import { useMediaStore } from "@/stores/media";
 import { useSettingsStore } from "@/stores/settings";
 import { useStatusStore } from "@/stores/status";
@@ -225,7 +224,11 @@ const alignItems = computed(() => {
     <!-- 标题 -->
     <SMarquee fit class="max-w-full text-[2em] font-semibold leading-[1.4]">
       {{ displayTrack.title }}
-      <ExplicitTag :explicit="displayTrack.explicit" tinted class="ml-1 text-[0.6em]" />
+      <IconSpExplicit
+        v-if="displayTrack.explicit && !settings.preset.hideExplicitTag"
+        :aria-label="t('songList.explicitTagLabel')"
+        class="shrink-0 ml-1.5 size-[0.75em] translate-y-[0.04em] text-cover/75"
+      />
     </SMarquee>
     <!-- 副标题/注释 -->
     <div

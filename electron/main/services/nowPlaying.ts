@@ -23,10 +23,14 @@ type NowPlayingEvents = {
   "position-sync": [NowPlayingPositionSync];
   /** 当前曲目歌词偏移变化 */
   "lyric-offset-change": [NowPlayingLyricOffsetSync];
+  /** 当前曲目喜欢状态变化 */
+  "like-state-change": [{ liked: boolean }];
 };
 
 /** 当前歌曲轻量信息 */
 let currentTrack: Track | null = null;
+/** 当前曲目是否已喜欢 */
+let currentLiked = false;
 /** 当前歌曲的完整解析歌词 */
 let currentLyric: LyricLine[] = [];
 /** 当前激活的歌词源 */
@@ -255,6 +259,28 @@ export const setVersionOffset = (
   return value;
 };
 
+/**
+ * 同步当前曲目喜欢状态
+ * @param liked - 是否已喜欢
+ */
+export const onLikeStateChange = (liked: boolean): void => {
+  if (currentLiked === liked) return;
+  currentLiked = liked;
+  emitter.emit("like-state-change", { liked });
+};
+
+/**
+ * 订阅当前曲目喜欢状态变化
+ * @param listener - 状态变化回调
+ * @returns 取消订阅函数
+ */
+export const onLikeStateChangeEvent = (
+  listener: (data: { liked: boolean }) => void,
+): (() => void) => {
+  emitter.on("like-state-change", listener);
+  return () => emitter.off("like-state-change", listener);
+};
+
 /** 拉取当前完整状态 */
 export const snapshot = (): NowPlayingSnapshot => ({
   track: currentTrack,
@@ -266,6 +292,7 @@ export const snapshot = (): NowPlayingSnapshot => ({
   speed: playSpeed,
   lyricOffsetMs: currentLyricOffsetMs,
   deviceLatencyMs,
+  liked: currentLiked,
   // 用 position 的成立时刻，接收端据此补偿其过期时长
   sendTimestamp: lastPositionAt || Date.now(),
 });
@@ -279,6 +306,7 @@ export const lightSnapshot = () => ({
   speed: playSpeed,
   lyricOffsetMs: currentLyricOffsetMs,
   deviceLatencyMs,
+  liked: currentLiked,
   lyricAvailable: currentLyric.length > 0,
   lyricLineCount: currentLyric.length,
   sendTimestamp: lastPositionAt || Date.now(),

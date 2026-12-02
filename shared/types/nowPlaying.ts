@@ -26,6 +26,8 @@ export interface NowPlayingSnapshot {
   sendTimestamp: number;
   /** 设备输出延迟（毫秒） */
   deviceLatencyMs?: number;
+  /** 当前曲目是否已喜欢 */
+  liked: boolean;
 }
 
 /** 主进程 → 窗口：播放位置锚点 */

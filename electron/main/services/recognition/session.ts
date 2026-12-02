@@ -3,6 +3,7 @@
  * 并通过 recognition:event 广播进度
  */
 
+import { systemPreferences } from "electron";
 import { loadNativeModule } from "@main/utils/nativeLoader";
 import { broadcast } from "@main/utils/broadcast";
 import { getPlayer } from "@main/services/engine";
@@ -95,13 +96,8 @@ const normalizeLevel = (pcm: Float32Array): Float32Array => {
   return out;
 };
 
-/**
- * 仅结束所属会话，作废后续回调并恢复播放
- * @param token - 待结束的会话令牌
- */
-const finishSession = (token = sessionToken): void => {
-  if (token !== sessionToken) return;
-  sessionToken++;
+/** 结束会话并恢复播放 */
+const finishSession = (): void => {
   activeSession = null;
   if (wasPlaying) {
     wasPlaying = false;
@@ -111,25 +107,19 @@ const finishSession = (token = sessionToken): void => {
   }
 };
 
-/**
- * 推送当前会话错误并清理状态
- * @param code - 错误码
- * @param message - 错误说明
- * @param token - 产生错误的会话令牌
- */
-const emitError = (code: RecognitionErrorCode, message: string, token = sessionToken): void => {
-  if (token !== sessionToken) return;
+const emitError = (code: RecognitionErrorCode, message: string): void => {
   recognitionLog.warn(`识别失败 [${code}]: ${message}`);
   emit({ phase: "error", error: { code, message } });
-  finishSession(token);
+  finishSession();
 };
 
 /**
  * 开始一次识别
  * @param config - 采集来源与时长
  */
-export const startRecognition = (config: RecognitionConfig): void => {
+export const startRecognition = async (config: RecognitionConfig): Promise<void> => {
   cancelRecognition();
+  const token = sessionToken;
   const mod = getAudioCapture();
   if (!mod || !mod.AudioCaptureSession) {
     emitError("unsupported", "当前环境不支持本机采集");
@@ -145,63 +135,62 @@ export const startRecognition = (config: RecognitionConfig): void => {
     return;
   }
 
-  // 采集前暂停自身播放，结束后恢复
-  wasPlaying = getPlayer().getStatus().state === "playing";
-  if (wasPlaying) getPlayer().pause();
-
-  activeSession = inst;
-  const token = ++sessionToken;
-  emit({ phase: "capturing" });
   try {
+    if (process.platform === "darwin" && config.source === "microphone") {
+      const granted = await systemPreferences.askForMediaAccess("microphone");
+      if (token !== sessionToken) return;
+      if (!granted) {
+        emitError("permission-denied", "缺少麦克风权限");
+        return;
+      }
+    }
+    wasPlaying = getPlayer().getStatus().state === "playing";
+    if (wasPlaying) getPlayer().pause();
+    activeSession = inst;
+    emit({ phase: "capturing" });
     inst.start(
       { source: config.source, durationMs: config.durationMs },
       (event: JsCaptureEvent) => {
-        if (token !== sessionToken || activeSession !== inst) return;
-        void handleCaptureEvent(event, token);
+        if (token === sessionToken) void handleCaptureEvent(event);
       },
     );
   } catch (error) {
-    emitError("capture-failed", error instanceof Error ? error.message : String(error), token);
+    if (token === sessionToken) {
+      emitError("capture-failed", error instanceof Error ? error.message : String(error));
+    }
   }
 };
 
-/**
- * 处理所属会话的原生事件
- * @param event - 原生采集事件
- * @param token - 注册回调时的会话令牌
- */
-const handleCaptureEvent = async (event: JsCaptureEvent, token: number): Promise<void> => {
-  if (token !== sessionToken) return;
+/** 处理原生采集事件 */
+const handleCaptureEvent = async (event: JsCaptureEvent): Promise<void> => {
   if (event.eventType === "level") {
     emit({ phase: "capturing", level: event.level ?? 0 });
     return;
   }
   if (event.eventType === "error") {
-    emitError(mapErrorCode(event.errorCode), event.error ?? "未知采集错误", token);
+    emitError(mapErrorCode(event.errorCode), event.error ?? "未知采集错误");
     return;
   }
   // done
   if (!event.data) {
     // 取消或异常结束，无数据
-    finishSession(token);
+    finishSession();
     return;
   }
   const pcm = new Float32Array(event.data.buffer, event.data.byteOffset, event.data.length / 4);
-  activeSession = null;
-  void recognizePcm(pcm, token);
+  void recognizePcm(pcm);
 };
 
 /**
  * 识别一段 8 kHz 单声道 PCM：按 3 秒窗口 / 1 秒步长滑动，顺序匹配，首个有候选的窗口即停止
  * 供原生采集 done 事件与渲染进程麦克风提交共用
  * @param pcm - 8 kHz 单声道样本
- * @param token - 启动识别的会话令牌
  */
-const recognizePcm = async (pcm: Float32Array, token: number): Promise<void> => {
-  if (token !== sessionToken) return;
+const recognizePcm = async (pcm: Float32Array): Promise<void> => {
+  const token = sessionToken;
   const normalized = normalizeLevel(pcm);
   if (rms(normalized) < SILENCE_RMS_THRESHOLD) {
-    emitError("silent-input", "没有采集到声音，请检查音频输出", token);
+    emitError("silent-input", "没有采集到声音，请检查音频输出");
     return;
   }
   emit({ phase: "fingerprinting" });
@@ -221,7 +210,6 @@ const recognizePcm = async (pcm: Float32Array, token: number): Promise<void> => 
       emitError(
         fingerprint.error === "afp-unavailable" ? "afp-unavailable" : "unknown",
         fingerprint.error,
-        token,
       );
       return;
     }
@@ -229,7 +217,7 @@ const recognizePcm = async (pcm: Float32Array, token: number): Promise<void> => 
     const match = await matchAudio(fingerprint.fingerprint, WINDOW_SAMPLES / 8000);
     if (token !== sessionToken) return;
     if (!match.ok) {
-      emitError("network", "音频匹配服务不可用", token);
+      emitError("network", "音频匹配服务不可用");
       return;
     }
     if (match.songs.length === 0) continue;
@@ -245,7 +233,7 @@ const recognizePcm = async (pcm: Float32Array, token: number): Promise<void> => 
   }
   recognitionLog.info(`识别完成，候选 ${candidates.length} 个`);
   emit({ phase: "done", candidates });
-  finishSession(token);
+  finishSession();
 };
 
 /**
@@ -253,7 +241,6 @@ const recognizePcm = async (pcm: Float32Array, token: number): Promise<void> => 
  * @param pcm - 8 kHz 单声道样本
  */
 export const submitPcm = (pcm: Float32Array): void => {
-  cancelRecognition();
   if (!(pcm instanceof Float32Array) || pcm.length === 0) {
     emitError("capture-failed", "渲染进程提交了无效的 PCM");
     return;
@@ -262,9 +249,9 @@ export const submitPcm = (pcm: Float32Array): void => {
     emitError("afp-unavailable", "音频指纹库不可用");
     return;
   }
-  const token = ++sessionToken;
+  sessionToken++;
   emit({ phase: "capturing" });
-  void recognizePcm(pcm, token);
+  void recognizePcm(pcm);
 };
 
 /**
