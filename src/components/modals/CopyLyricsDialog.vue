@@ -80,7 +80,8 @@ const displayLyrics = computed(() => {
     const previous = result[result.length - 1];
     if (line.isBG && previous && !previous.background) {
       previous.background = toDisplayText(line);
-      previous.backgroundFirst = lineStart(line) < lineStart(lines[idx - 1]);
+      previous.backgroundFirst =
+        !settings.lyric.bgAlwaysBelow && lineStart(line) < lineStart(lines[idx - 1]);
       continue;
     }
     result.push({ ...toDisplayText(line), index: result.length, duet: line.isDuet });
@@ -115,9 +116,15 @@ const pickedSet = computed(() => new Set(selectedLines.value));
 
 const backgroundPickedSet = computed(() => new Set(selectedBackgrounds.value));
 
-const isAllSelected = computed(
-  () => displayLyrics.value.length > 0 && selectedLines.value.length === displayLyrics.value.length,
-);
+/** 主行与已展示的背景行全部勾选时视为全选 */
+const isAllSelected = computed(() => {
+  if (displayLyrics.value.length === 0) return false;
+  if (selectedLines.value.length !== displayLyrics.value.length) return false;
+  return (
+    !showBackground.value ||
+    backgroundIndexes.value.every((index) => backgroundPickedSet.value.has(index))
+  );
+});
 
 /** 打开时默认全选 */
 watch(
@@ -140,6 +147,10 @@ const toggleLine = (index: number, checked: boolean): void => {
     selectedBackgrounds.value = selectedBackgrounds.value.filter((item) => item !== index);
   } else if (!selectedLines.value.includes(index)) {
     selectedLines.value = [...selectedLines.value, index];
+    const hasBackground = displayLyrics.value.some(
+      (line) => line.index === index && line.background,
+    );
+    if (hasBackground) toggleBackground(index, true);
   }
 };
 
@@ -162,15 +173,15 @@ const toggleSelectAll = (): void => {
   selectedBackgrounds.value = selectAll ? backgroundIndexes.value : [];
 };
 
-/** 反选 */
+/** 反选，背景行仅在所属主行被选中时参与反选 */
 const invertSelection = (): void => {
-  const picked = pickedSet.value;
-  selectedLines.value = displayLyrics.value
+  const nextLines = displayLyrics.value
     .map((line) => line.index)
-    .filter((index) => !picked.has(index));
-  const pickedBackground = backgroundPickedSet.value;
+    .filter((index) => !pickedSet.value.has(index));
+  selectedLines.value = nextLines;
+  const nextLineSet = new Set(nextLines);
   selectedBackgrounds.value = backgroundIndexes.value.filter(
-    (index) => !pickedBackground.has(index),
+    (index) => nextLineSet.has(index) && !backgroundPickedSet.value.has(index),
   );
 };
 
