@@ -48,7 +48,7 @@ const artists = computed(() => getValidArtists(displayTrack.value?.artists));
 const marqueeStartAt = ref(0);
 const MARQUEE_START_DELAY_MS = 0;
 const APPLE_MARQUEE_PAUSE_MS = 5500;
-const APPLE_MARQUEE_DURATION_MS = 9000;
+const APPLE_MARQUEE_DURATION_MS = 7000;
 
 watch(
   () => displayTrack.value?.id,

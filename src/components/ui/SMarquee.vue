@@ -26,7 +26,7 @@ export interface SMarqueeProps {
 
 const props = withDefaults(defineProps<SMarqueeProps>(), {
   speed: 45,
-  duration: 9000,
+  duration: 7000,
   curve: "apple",
   delay: 0,
   pause: 5500,
