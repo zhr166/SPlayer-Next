@@ -1,85 +1,69 @@
 import { createPinia, setActivePinia } from "pinia";
-import persistedState from "pinia-plugin-persistedstate";
-import { createApp } from "vue";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useSettingsStore } from "./settings";
+import { watch } from "vue";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { defaultSystemConfig } from "@shared/defaults/settings";
+import type { SystemConfig } from "@shared/types/settings";
+import { useSettingsStore } from "@/stores/settings";
 
-const noopUnsubscribe = (): void => undefined;
-
-const apiMock = {
-  config: { getAll: async () => ({}), set: () => {} },
-  desktopLyric: { onConfigChange: noopUnsubscribe },
-  dynamicIsland: { onConfigChange: noopUnsubscribe },
-  window: {
-    onDesktopLyricVisibilityChange: noopUnsubscribe,
-    onDynamicIslandVisibilityChange: noopUnsubscribe,
-    onTaskbarLyricVisibilityChange: noopUnsubscribe,
-    isDesktopLyricOpen: () => Promise.resolve(false),
-    isDynamicIslandOpen: () => Promise.resolve(false),
-    isTaskbarLyricOpen: () => Promise.resolve(false),
-  },
-  player: { setFadeDuration: () => Promise.resolve() },
-};
-
-/** 构造已挂接持久化插件的 pinia；install(app) 把插件真正移入激活列表并触发 hydrate */
-const installSettingsPinia = (): void => {
-  const pinia = createPinia();
-  pinia.use(persistedState);
-  createApp({}).use(pinia);
-  setActivePinia(pinia);
-};
+const mocks = vi.hoisted(() => ({
+  getAll: vi.fn(),
+}));
 
 beforeEach(() => {
-  window.api = apiMock as never;
-  localStorage.clear();
-  installSettingsPinia();
+  setActivePinia(createPinia());
+  Object.assign(window, {
+    api: {
+      config: { getAll: mocks.getAll, set: vi.fn() },
+      desktopLyric: { onConfigChange: vi.fn(() => () => {}) },
+      dynamicIsland: { onConfigChange: vi.fn(() => () => {}) },
+      window: {
+        onDesktopLyricVisibilityChange: vi.fn(() => () => {}),
+        onDynamicIslandVisibilityChange: vi.fn(() => () => {}),
+        onTaskbarLyricVisibilityChange: vi.fn(() => () => {}),
+        isDesktopLyricOpen: vi.fn(async () => false),
+        isDynamicIslandOpen: vi.fn(async () => false),
+        isTaskbarLyricOpen: vi.fn(async () => false),
+      },
+    },
+  });
 });
 
-afterEach(() => {
-  vi.restoreAllMocks();
-});
-
-/** 读取持久化 store 里的 preset（含迁移后的原始键） */
-const presetState = (): Record<string, unknown> =>
-  useSettingsStore().$state.preset as Record<string, unknown>;
-
-/** 读取 localStorage 中实际写入的 preset 存档 */
-const persistedPreset = (): Record<string, unknown> => {
-  const raw = localStorage.getItem("settings");
-  return raw ? ((JSON.parse(raw) as { preset?: Record<string, unknown> }).preset ?? {}) : {};
+/** 模拟主进程返回的配置，数组使用非空真实值 */
+const populatedConfig = (): SystemConfig => {
+  const config = structuredClone(defaultSystemConfig);
+  config.library.scanDirs = ["D:/Music"];
+  config.player.equalizer.bands = [1, 0, 0, 0, 0, 0, 0, 0, 0, 2];
+  return config;
 };
 
-describe("脏标开关旧存档迁移", () => {
-  it("旧存档 showExplicitTag=false 迁移为 hideExplicitTag=true 并写回存档", () => {
-    localStorage.setItem("settings", JSON.stringify({ preset: { showExplicitTag: false } }));
+describe("系统配置同步", () => {
+  it("内容未变的重新同步不产生任何响应式写入", async () => {
+    const config = populatedConfig();
+    mocks.getAll.mockImplementation(async () => structuredClone(config));
+    const settings = useSettingsStore();
+    await settings.syncSystem();
 
-    const store = useSettingsStore();
+    const onChange = vi.fn();
+    watch(() => settings.system, onChange, { deep: true, flush: "sync" });
+    await settings.syncSystem();
 
-    expect(store.preset.hideExplicitTag).toBe(true);
-    expect(presetState()).not.toHaveProperty("showExplicitTag");
-    expect(persistedPreset()).toMatchObject({ hideExplicitTag: true });
-    expect(persistedPreset()).not.toHaveProperty("showExplicitTag");
+    expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("旧存档 showExplicitTag=true 迁移为 hideExplicitTag=false 并写回存档", () => {
-    localStorage.setItem("settings", JSON.stringify({ preset: { showExplicitTag: true } }));
+  it("只写入真实变化的字段，未变化的数组保持原引用", async () => {
+    const config = populatedConfig();
+    mocks.getAll.mockImplementation(async () => structuredClone(config));
+    const settings = useSettingsStore();
+    await settings.syncSystem();
+    const bands = settings.system.player.equalizer.bands;
 
-    const store = useSettingsStore();
+    const onChange = vi.fn();
+    watch(() => settings.system, onChange, { deep: true, flush: "sync" });
+    config.library.scanDirs = ["D:/Music", "E:/Music"];
+    await settings.syncSystem();
 
-    expect(store.preset.hideExplicitTag).toBe(false);
-    expect(presetState()).not.toHaveProperty("showExplicitTag");
-    expect(persistedPreset()).toMatchObject({ hideExplicitTag: false });
-    expect(persistedPreset()).not.toHaveProperty("showExplicitTag");
-  });
-
-  it("无旧键时保持默认 hideExplicitTag=false 且不额外写回存档", () => {
-    localStorage.setItem("settings", JSON.stringify({ preset: {} }));
-    const setItem = vi.spyOn(Storage.prototype, "setItem");
-
-    const store = useSettingsStore();
-
-    expect(store.preset.hideExplicitTag).toBe(false);
-    expect(setItem).not.toHaveBeenCalled();
-    expect(localStorage.getItem("settings")).toBe(JSON.stringify({ preset: {} }));
+    expect(onChange).toHaveBeenCalled();
+    expect(settings.system.library.scanDirs).toEqual(["D:/Music", "E:/Music"]);
+    expect(settings.system.player.equalizer.bands).toBe(bands);
   });
 });
