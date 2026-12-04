@@ -48,7 +48,6 @@ const artists = computed(() => getValidArtists(displayTrack.value?.artists));
 const marqueeStartAt = ref(0);
 const MARQUEE_START_DELAY_MS = 0;
 const APPLE_MARQUEE_PAUSE_MS = 5500;
-const APPLE_MARQUEE_DURATION_MS = 7000;
 
 watch(
   () => displayTrack.value?.id,
@@ -258,7 +257,6 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
       <div class="flex-1 min-w-0">
         <SMarquee
           :start-at="marqueeStartAt"
-          :duration="APPLE_MARQUEE_DURATION_MS"
           :pause="APPLE_MARQUEE_PAUSE_MS"
           curve="apple"
           class="w-full min-w-0 font-medium tracking-[0.4px] text-cover/90"
@@ -281,7 +279,6 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
             >
               <SMarquee
                 :start-at="marqueeStartAt"
-                :duration="APPLE_MARQUEE_DURATION_MS"
                 :pause="APPLE_MARQUEE_PAUSE_MS"
                 curve="apple"
                 class="w-full min-w-0"
