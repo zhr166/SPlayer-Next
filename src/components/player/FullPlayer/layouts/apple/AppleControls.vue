@@ -46,7 +46,9 @@ const artists = computed(() => getValidArtists(displayTrack.value?.artists));
 
 /** 曲名与歌手跑马灯的统一启动时间戳，切歌后等字体与布局稳定再同时开始 */
 const marqueeStartAt = ref(0);
-const MARQUEE_START_DELAY_MS = 1000;
+const MARQUEE_START_DELAY_MS = 0;
+const APPLE_MARQUEE_PAUSE_MS = 5500;
+const APPLE_MARQUEE_DURATION_MS = 9000;
 
 watch(
   () => displayTrack.value?.id,
@@ -256,6 +258,9 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
       <div class="flex-1 min-w-0">
         <SMarquee
           :start-at="marqueeStartAt"
+          :duration="APPLE_MARQUEE_DURATION_MS"
+          :pause="APPLE_MARQUEE_PAUSE_MS"
+          curve="apple"
           class="w-full min-w-0 font-medium tracking-[0.4px] text-cover/90"
         >
           {{ displayTrack?.title }}
@@ -274,7 +279,13 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
               type="button"
               class="app-no-drag flex w-full min-w-0 select-none items-baseline gap-x-1.5 appearance-none border-0 bg-transparent p-0 text-left tracking-[0.4px] text-cover/45 transition-colors hover:text-cover/70"
             >
-              <SMarquee :start-at="marqueeStartAt" class="w-full min-w-0">
+              <SMarquee
+                :start-at="marqueeStartAt"
+                :duration="APPLE_MARQUEE_DURATION_MS"
+                :pause="APPLE_MARQUEE_PAUSE_MS"
+                curve="apple"
+                class="w-full min-w-0"
+              >
                 <template v-if="artists.length">
                   <template v-for="(artist, index) in artists" :key="artist.id ?? artist.name">
                     <span v-if="index > 0" class="mr-1">,</span>

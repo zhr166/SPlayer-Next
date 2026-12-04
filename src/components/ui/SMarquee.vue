@@ -4,6 +4,10 @@ import { useSettingsStore } from "@/stores/settings";
 export interface SMarqueeProps {
   /** 滚动速度（px/s） */
   speed?: number;
+  /** 固定一轮滚动时长（ms），设置后忽略 speed */
+  duration?: number;
+  /** 位移曲线；apple 为快起步、持续减速 */
+  curve?: "default" | "apple";
   /** 开始滚动前的延迟（ms） */
   delay?: number;
   /** 统一的绝对启动时间戳（ms），用于多个跑马灯同时开始 */
@@ -22,6 +26,8 @@ export interface SMarqueeProps {
 
 const props = withDefaults(defineProps<SMarqueeProps>(), {
   speed: 45,
+  duration: 0,
+  curve: "default",
   delay: 1000,
   pause: 5000,
   gap: 100,
@@ -64,14 +70,14 @@ const syncAnimation = (): void => {
   }
   const distance = contentWidth.value + props.gap;
   if (distance <= 1) return;
-  const key = `${distance}|${props.speed}|${props.pause}|${props.startAt ?? props.delay}|${props.gap}`;
+  const key = `${distance}|${props.speed}|${props.duration}|${props.curve}|${props.pause}|${props.startAt ?? props.delay}|${props.gap}`;
   if (animation && animationKey === key) return;
   const delay = props.startAt ? Math.max(0, props.startAt - Date.now()) : props.delay;
-  const scrollMs = (distance / props.speed) * 1000;
+  const scrollMs = props.duration > 0 ? props.duration : (distance / props.speed) * 1000;
   const total = scrollMs + props.pause;
   const pauseRatio = props.pause / total;
   animation?.cancel();
-  animation = track.animate(buildKeyframes(distance, pauseRatio), {
+  animation = track.animate(buildKeyframes(distance, pauseRatio, props.curve), {
     duration: total,
     delay,
     iterations: Infinity,
@@ -100,9 +106,16 @@ const buildTravelSteps = (): number[] => {
   return cumulative.map((value) => value / total);
 };
 
+/** Apple 实测位移进度：快起步、持续减速 */
+const APPLE_TRAVEL_STEPS = [0, 0.149, 0.306, 0.462, 0.609, 0.736, 0.839, 0.916, 0.971, 1];
+
 /** 位移关键帧：加速段 + 匀速段 + 长减速段，全部线性插值 */
-const buildKeyframes = (distance: number, pauseRatio: number): Keyframe[] => {
-  const steps = buildTravelSteps();
+const buildKeyframes = (
+  distance: number,
+  pauseRatio: number,
+  curve: "default" | "apple" = "default",
+): Keyframe[] => {
+  const steps = curve === "apple" ? APPLE_TRAVEL_STEPS : buildTravelSteps();
   const frames: Keyframe[] = [
     { transform: "translateX(0px)", offset: 0, easing: "linear" },
     { transform: "translateX(0px)", offset: pauseRatio, easing: "linear" },
