@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useSettingsStore } from "@/stores/settings";
 import { useLiquidGlassEl } from "@/composables/useLiquidGlassEl";
+import { applyExactGlass, clearExactGlass } from "@/composables/useLiquidGlassWidget";
 import { useKaraokeVocal } from "@/composables/useKaraokeVocal";
 
 const { t } = useI18n();
@@ -81,6 +82,49 @@ const onPillUp = (event: PointerEvent): void => {
   else if (!pillDragged) disable();
   pillDragged = false;
 };
+
+/** K 歌胶囊的液态玻璃光学参数 */
+const PILL_GLASS_OPTS = {
+  bezel: 8,
+  thick: 160,
+  ior: 1.62,
+  blur: 16,
+  sat: 4.8,
+  specOp: 1.22,
+  refr: 2.3,
+  rimBoost: 1.4,
+  rimStyle: "vertical",
+  fixed: true,
+} as const;
+
+let pillGlassTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** 按开启态同步 K 歌按钮/胶囊的精确折射 */
+const syncPillGlass = (): void => {
+  const el = pillRef.value;
+  if (!el) return;
+  if (settings.appearance.uiStyle !== "liquidGlass") {
+    clearExactGlass(el);
+    return;
+  }
+  applyExactGlass(el, karaokeEnabled.value ? "amKaraokePill" : "amKaraokeBtn", PILL_GLASS_OPTS);
+};
+
+/** 等展开/收起过渡结束后再测量，避免逐帧重建滤镜 */
+const schedulePillGlassSync = (): void => {
+  clearTimeout(pillGlassTimer);
+  pillGlassTimer = setTimeout(syncPillGlass, 280);
+};
+
+watch([pillRef, karaokeEnabled, () => settings.appearance.uiStyle], schedulePillGlassSync, {
+  immediate: true,
+  flush: "post",
+});
+
+onBeforeUnmount(() => {
+  clearTimeout(pillGlassTimer);
+  clearExactGlass(pillRef.value);
+});
 
 const onPillCancel = (event: PointerEvent): void => {
   pillPressing = false;
