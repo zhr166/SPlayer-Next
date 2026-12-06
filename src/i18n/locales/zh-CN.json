@@ -1689,6 +1689,10 @@
       "label": "自动沉浸模式",
       "description": "鼠标静止或离开窗口时，自动隐藏全屏播放器顶/底栏与鼠标"
     },
+    "karaokeEnabled": {
+      "label": "K 歌模式",
+      "description": "实时分离人声与伴奏，保留伴奏用于跟唱"
+    },
     "showTranslation": {
       "label": "显示翻译",
       "description": "显示歌词的翻译文本"

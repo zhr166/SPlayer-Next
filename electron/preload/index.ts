@@ -218,6 +218,8 @@ const api = {
     setPitch: (semitones: number) => ipcRenderer.invoke("player:setPitch", semitones),
     // 设置"音调同步"开关（true = 变速保音调）
     setPitchSync: (sync: boolean) => ipcRenderer.invoke("player:setPitchSync", sync),
+    setVocalIsolation: (enabled: boolean, vocalGain: number, accompanimentGain: number) =>
+      ipcRenderer.invoke("player:setVocalIsolation", enabled, vocalGain, accompanimentGain),
     // 重建音频输出设备
     reinit: () => ipcRenderer.invoke("player:reinit"),
     // 获取所有音频输出设备

@@ -508,6 +508,12 @@ export interface PlayerApi {
   setPitch: (semitones: number) => Promise<IpcResponse>;
   /** 设置"音调同步"开关（true = 变速保音调） */
   setPitchSync: (sync: boolean) => Promise<IpcResponse>;
+  /** 设置 K 歌人声分离 */
+  setVocalIsolation: (
+    enabled: boolean,
+    vocalGain: number,
+    accompanimentGain: number,
+  ) => Promise<IpcResponse>;
   /** 获取所有音频输出设备 */
   getOutputDevices: () => Promise<IpcResponse<AudioDevice[]>>;
   /** 获取系统默认输出设备名称 */

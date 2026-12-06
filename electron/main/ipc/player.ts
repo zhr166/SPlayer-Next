@@ -968,6 +968,29 @@ export const registerPlayerIpc = (): void => {
     }
   });
 
+  // 设置 K 歌人声分离：保留人声比例与伴奏增益
+  ipcMain.handle(
+    "player:setVocalIsolation",
+    (_event, enabled: boolean, vocalGain: number, accompanimentGain: number) => {
+      try {
+        const player = getPlayer() as ReturnType<typeof getPlayer> & {
+          setVocalIsolation?: (
+            enabled: boolean,
+            vocalGain: number,
+            accompanimentGain: number,
+          ) => void;
+        };
+        if (typeof player.setVocalIsolation !== "function") {
+          return fail(ErrorCode.UNKNOWN, new Error("当前原生模块不支持人声分离"));
+        }
+        player.setVocalIsolation(enabled, vocalGain, accompanimentGain);
+        return { success: true };
+      } catch (error) {
+        return fail(ErrorCode.UNKNOWN, error);
+      }
+    },
+  );
+
   // 启用/禁用 FFT 频谱推送（前端组件挂载时启用，卸载时禁用）
   ipcMain.handle("player:setFftEnabled", (_event, enabled: boolean) => {
     try {

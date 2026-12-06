@@ -368,6 +368,12 @@ const appearanceCategory: SettingCategory = {
           defaultValue: false,
         },
         {
+          key: "karaokeEnabled",
+          type: "switch",
+          binding: { store: "settings", path: "player.karaokeEnabled" },
+          defaultValue: false,
+        },
+        {
           key: "keepScreenAwake",
           type: "switch",
           binding: { store: "settings", path: "system.player.keepScreenAwake" },

@@ -341,6 +341,10 @@ export interface PlayerSettings {
   motionCoverSource: MotionCoverSource;
   /** 全屏播放器自动进入沉浸模式（隐藏顶/底栏与鼠标） */
   autoImmersive: boolean;
+  /** K 歌模式 */
+  karaokeEnabled: boolean;
+  /** 人声保留比例 0..1 */
+  karaokeVocalGain: number;
   /** 输出设备名称，null 表示跟随系统默认 */
   outputDevice: string | null;
   /** 切换输出设备时暂停播放 */
