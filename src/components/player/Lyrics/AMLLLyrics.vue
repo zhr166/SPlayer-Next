@@ -139,6 +139,9 @@ const bottomLineEl = ref<HTMLElement>();
 const clockInitialized = ref(false);
 // 播放器是否已初始化完成
 const initialized = ref(false);
+/** Apple Music 歌词混合模式 */
+const appleMusicBlend = computed(() => settings.lyric.lyricBlendMode === "apple-music");
+
 const contentVisible = ref(false);
 // 父组件的冻结标志
 const isFrozen = ref(false);
@@ -772,7 +775,11 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="wrapperRef" class="amll-lyrics-container" :class="contentVisible ? 'is-visible' : ''" />
+  <div
+    ref="wrapperRef"
+    class="amll-lyrics-container"
+    :class="[contentVisible ? 'is-visible' : '', appleMusicBlend ? 'is-apple-music-blend' : '']"
+  />
   <Teleport v-if="bottomLineEl" :to="bottomLineEl">
     <slot name="bottom" />
   </Teleport>
@@ -873,5 +880,75 @@ defineExpose({
     padding-left: var(--lyric-line-padding-x, 1em) !important;
     padding-right: var(--lyric-line-padding-x, 1em) !important;
   }
+}
+
+/* Apple Music 混合模式：当前行已唱与正唱文字严格纯白 #ffffff，未唱与非当前行采用半透明白色与封面柔和融合，且禁用低层副本在激活行显示以避免重影 */
+.amll-lyrics-container.is-apple-music-blend :deep(.amll-lyric-player) {
+  mix-blend-mode: normal !important;
+  --amll-lp-color: #ffffff;
+}
+
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricLineWrapper"][data-amll-active]) {
+  opacity: 1 !important;
+}
+
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricLine"]) {
+  --bright-mask-alpha: 0.34;
+  --dark-mask-alpha: 0.34;
+  color: #ffffff !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+}
+
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricLine"][class*="gradientMask"]),
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricLine"][class*="active"]) {
+  --bright-mask-alpha: 1 !important;
+  --dark-mask-alpha: 0.42;
+  opacity: 1 !important;
+}
+
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricMainLineBright"]),
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricMainLineDim"]) {
+  mix-blend-mode: normal !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  transition: opacity 0.28s ease-out;
+}
+
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricMainLineBright"]) {
+  position: relative !important;
+  z-index: 2 !important;
+  --bright-mask-alpha: 1;
+  --dark-mask-alpha: 0.42;
+  opacity: 0 !important;
+}
+
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricMainLineDim"]) {
+  z-index: 1 !important;
+  opacity: 0.36 !important;
+}
+
+.amll-lyrics-container.is-apple-music-blend
+  :deep([class*="gradientMask"] > [class*="lyricMainLineBright"]) {
+  opacity: 1 !important;
+}
+
+.amll-lyrics-container.is-apple-music-blend
+  :deep([class*="gradientMask"] > [class*="lyricMainLineDim"]) {
+  opacity: 0 !important;
+}
+
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricSubLine"]) {
+  opacity: 0.36 !important;
+  color: #ffffff !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+}
+
+.amll-lyrics-container.is-apple-music-blend
+  :deep([class*="gradientMask"] > [class*="lyricSubLine"]) {
+  opacity: 1 !important;
+  color: #ffffff !important;
+  mix-blend-mode: normal !important;
 }
 </style>

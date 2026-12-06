@@ -1672,6 +1672,14 @@
       "label": "Force Larger Line Pronunciation",
       "description": "When word-timed lyrics only have line pronunciation, show pronunciation as the main line and use line-by-line scrolling."
     },
+    "lyricBlendMode": {
+      "label": "Lyric Blend Mode",
+      "description": "Controls how lyrics blend with the background",
+      "normal": "Normal",
+      "screen": "Screen",
+      "plusLighter": "Plus Lighter",
+      "appleMusic": "Apple Music"
+    },
     "followCoverColor": {
       "label": "Follow Cover Color",
       "description": "Lyric color follows the current cover art"

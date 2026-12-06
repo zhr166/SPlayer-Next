@@ -1672,6 +1672,14 @@
       "label": "强制选择逐行更大发音",
       "description": "逐字歌词仅有逐行发音时，将发音作为主句显示并按逐句歌词滚动。"
     },
+    "lyricBlendMode": {
+      "label": "歌词混合模式",
+      "description": "控制歌词与背景的混合方式",
+      "normal": "Normal",
+      "screen": "Screen",
+      "plusLighter": "Plus Lighter",
+      "appleMusic": "Apple Music"
+    },
     "followCoverColor": {
       "label": "跟随封面颜色",
       "description": "歌词颜色跟随当前封面主色调"

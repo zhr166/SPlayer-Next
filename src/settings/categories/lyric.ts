@@ -336,6 +336,18 @@ const lyricCategory: SettingCategory = {
           tag: { text: "Beta" },
         },
         {
+          key: "lyricBlendMode",
+          type: "select",
+          binding: { store: "settings", path: "lyric.lyricBlendMode" },
+          options: [
+            { value: "normal", labelKey: "settings.lyricBlendMode.normal" },
+            { value: "screen", labelKey: "settings.lyricBlendMode.screen" },
+            { value: "plus-lighter", labelKey: "settings.lyricBlendMode.plusLighter" },
+            { value: "apple-music", labelKey: "settings.lyricBlendMode.appleMusic" },
+          ],
+          defaultValue: "normal",
+        },
+        {
           key: "showTranslation",
           type: "switch",
           binding: { store: "settings", path: "lyric.showTranslation" },

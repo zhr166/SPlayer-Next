@@ -67,7 +67,7 @@ export type SpringPreset =
   "default" | "smooth" | "responsive" | "jello" | "heavy" | "noBounce" | "custom";
 
 /** 歌词混合模式 */
-export type LyricBlendMode = "normal" | "screen" | "plus-lighter";
+export type LyricBlendMode = "normal" | "screen" | "plus-lighter" | "apple-music";
 
 /** 歌词与发音同时显示时的大字体内容 */
 export type LargerLyricText = "lyrics" | "pronunciation";

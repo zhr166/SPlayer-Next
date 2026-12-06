@@ -146,6 +146,7 @@ const lyricSubFontSize = computed(() => {
     <div
       data-player-layout="lyric"
       class="lyric-area relative flex-1 min-h-0"
+      :data-lyric-blend="settings.lyric.lyricBlendMode"
       :style="{
         '--lp-credit-opacity': '1',
         '--lp-sub-font-size': lyricSubFontSize,
@@ -155,7 +156,10 @@ const lyricSubFontSize = computed(() => {
         '--lyric-font-ja': settings.lyric.fontFamilyJapanese || undefined,
         '--lyric-font-ko': settings.lyric.fontFamilyKorean || undefined,
         '--lyric-font-latin': settings.lyric.fontFamilyLatin || undefined,
-        mixBlendMode: settings.lyric.lyricBlendMode,
+        mixBlendMode:
+          settings.lyric.lyricBlendMode === 'apple-music'
+            ? 'normal'
+            : settings.lyric.lyricBlendMode,
       }"
     >
       <Lyrics
