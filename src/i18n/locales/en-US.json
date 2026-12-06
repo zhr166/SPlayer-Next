@@ -2986,10 +2986,9 @@
       "word": "Word",
       "line": "Line"
     },
-    "appearance": {
-      "marqueeScroll": {
-        "label": "Text scrolling"
-      }
+    "marqueeScroll": {
+      "label": "Text scrolling",
+      "description": "Automatically scroll long titles"
     },
     "desktopLyricOrientation": {
       "label": "Orientation",

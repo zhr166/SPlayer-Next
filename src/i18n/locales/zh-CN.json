@@ -2986,10 +2986,9 @@
       "word": "逐字",
       "line": "逐行"
     },
-    "appearance": {
-      "marqueeScroll": {
-        "label": "文字滚动"
-      }
+    "marqueeScroll": {
+      "label": "文字滚动",
+      "description": "标题过长时自动滚动显示"
     },
     "desktopLyricOrientation": {
       "label": "排列方向",
