@@ -40,6 +40,14 @@ const opacityVal = computed<number>({
 
 const percent = computed(() => Math.round(opacityVal.value * 100));
 
+/** 无级滑块使用的 0-100 百分比 */
+const opacityPercent = computed<number>({
+  get: () => percent.value,
+  set: (value) => {
+    opacityVal.value = Math.min(1, Math.max(0, Number(value) / 100));
+  },
+});
+
 const modeLabel = computed(() => {
   const p = percent.value;
   if (p <= 8) return t("settings.liquidGlassOpacity.clearLabel");
@@ -320,14 +328,7 @@ onBeforeUnmount(() => {
           <span class="w-9 shrink-0 text-right text-xs tabular-nums text-on-surface-variant/75">
             {{ percent }}%
           </span>
-          <SSlider
-            class="min-w-0 flex-1"
-            :model-value="percent"
-            :min="0"
-            :max="100"
-            :step="1"
-            @update:model-value="opacityVal = $event / 100"
-          />
+          <SSlider v-model="opacityPercent" class="min-w-0 flex-1" :min="0" :max="100" :step="1" />
           <span class="w-9 shrink-0 text-xs tabular-nums text-on-surface-variant/60">100%</span>
         </div>
 
