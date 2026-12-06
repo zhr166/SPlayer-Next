@@ -2,15 +2,14 @@
 import { useStatusStore } from "@/stores/status";
 import { useMediaStore } from "@/stores/media";
 import { useSettingsStore } from "@/stores/settings";
-import { useFullPlayer } from "../../context";
 import PlayerComments from "../../shared/PlayerComments.vue";
+import AppleBarIcons from "./AppleBarIcons.vue";
 import "./amllMediaButton.css";
 
 const status = useStatusStore();
 const media = useMediaStore();
 const settings = useSettingsStore();
 const { showLyric, isPlaying } = storeToRefs(status);
-const { onBarEnter, onBarLeave } = useFullPlayer();
 
 const hasLyric = computed(() => media.parsedLyric.length > 0 || media.lyricLoading);
 
@@ -22,7 +21,6 @@ const infoCentered = computed(() => !status.fullQueueOpen && centeredWithoutQueu
 
 const lyricVisible = computed(() => showLyric.value && hasLyric.value && !status.fullQueueOpen);
 
-const hasTrack = computed(() => !!media.track);
 /** 横屏沉浸封面：always 或 dynamic 且存在动态封面时生效 */
 const landscapeImmersive = computed(
   () =>
@@ -53,20 +51,6 @@ watch(lyricVisible, () => {
 onBeforeUnmount(() => {
   if (lyricTransitionTimer) clearTimeout(lyricTransitionTimer);
 });
-
-const toggleLyric = (): void => {
-  if (status.fullQueueOpen) {
-    status.fullQueueOpen = false;
-    showLyric.value = true;
-  } else {
-    showLyric.value = !showLyric.value;
-  }
-};
-
-/** 切换播放队列 */
-const toggleQueue = (): void => {
-  status.fullQueueOpen = !status.fullQueueOpen;
-};
 </script>
 
 <template>
@@ -140,46 +124,9 @@ const toggleQueue = (): void => {
       </Transition>
     </div>
   </div>
-  <!-- 右下角开关 -->
-  <div
-    data-player-layout="bottom-bar"
-    class="absolute bottom-4 right-0 h-16 z-10 flex items-center gap-9 pr-9"
-    @mouseenter="onBarEnter"
-    @mouseleave="onBarLeave"
-  >
-    <SButton
-      type="cover"
-      :variant="status.fullCommentsOpen ? 'tertiary' : 'text'"
-      size="auto"
-      class="opacity-45 hover:opacity-80"
-      :disabled="!hasTrack"
-      @click="status.toggleFullComments"
-    >
-      <IconLucideMessageCircle class="size-9" />
-    </SButton>
-    <SButton
-      type="cover"
-      variant="text"
-      size="auto"
-      class="opacity-45 hover:opacity-80"
-      :disabled="!hasLyric"
-      @click="toggleLyric"
-    >
-      <IconSpAmLyricsActive v-if="lyricVisible" class="size-9" />
-      <IconSpAmLyrics v-else class="size-9" />
-    </SButton>
-    <!-- FM模式下无播放列表，应禁用此按钮 -->
-    <SButton
-      v-if="!status.fmMode"
-      type="cover"
-      variant="text"
-      size="auto"
-      class="opacity-45 hover:opacity-80"
-      @click="toggleQueue"
-    >
-      <IconSpAmPlaylistActive v-if="status.fullQueueOpen" class="size-9" />
-      <IconSpAmPlaylist v-else class="size-9" />
-    </SButton>
+  <!-- 底部功能栏：隔空投送 / 评论 / 歌词 / 播放列表 -->
+  <div class="absolute bottom-4 inset-x-0 h-16 z-10 px-9">
+    <AppleBarIcons mode="landscape" />
   </div>
 </template>
 
