@@ -1,7 +1,7 @@
 /* Liquid Glass 基础视觉层：仅 uiStyle=liquidGlass 生效 */
 [data-ui-style="liquidGlass"] {
-  --lg-glass-bg: color-mix(in srgb, var(--color-surface-panel, #1b1b1f) 46%, transparent);
-  --lg-glass-border: color-mix(in srgb, white 20%, transparent);
+  --lg-glass-bg: rgb(var(--s-surface-panel) / 0.55);
+  --lg-glass-border: rgb(var(--s-on-surface) / 0.14);
 }
 
 [data-ui-style="liquidGlass"] .s-button {
@@ -17,25 +17,25 @@
   backdrop-filter: blur(26px) saturate(180%);
   -webkit-backdrop-filter: blur(26px) saturate(180%);
   box-shadow:
-    0 18px 50px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 18px 50px rgb(0 0 0 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
 
 [data-ui-style="liquidGlass"] .s-button:hover {
-  background: color-mix(in srgb, white 12%, transparent);
+  background: rgb(var(--s-on-surface) / 0.08);
 }
 
 [data-ui-style="liquidGlass"] .lg-glass-btn {
-  background: color-mix(in srgb, white 10%, transparent) !important;
-  border: 1px solid color-mix(in srgb, white 22%, transparent) !important;
+  background: rgb(255 255 255 / 0.28) !important;
+  border: 1px solid rgb(255 255 255 / 0.45) !important;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
 [data-ui-style="liquidGlass"] .lg-nav-header {
-  background: color-mix(in srgb, var(--color-surface-panel, #1b1b1f) 34%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, white 14%, transparent);
+  background: rgb(var(--s-surface-panel) / 0.42);
+  border-bottom: 1px solid var(--lg-glass-border);
   backdrop-filter: blur(24px) saturate(170%);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
 }
@@ -47,13 +47,13 @@
 
 [data-ui-style="liquidGlass"] .lg-shell {
   background:
-    radial-gradient(120% 120% at 10% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
-    color-mix(in srgb, var(--color-surface, #121214) 70%, transparent);
+    radial-gradient(120% 120% at 10% 0%, rgb(255 255 255 / 0.18), transparent 55%),
+    rgb(var(--s-surface) / 0.7);
 }
 
 [data-ui-style="liquidGlass"] .lg-sidebar,
 [data-ui-style="liquidGlass"] .lg-header {
-  background: color-mix(in srgb, var(--color-surface-panel, #1b1b1f) 42%, transparent);
+  background: rgb(var(--s-surface-panel) / 0.42);
   backdrop-filter: blur(24px) saturate(170%);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
 }
@@ -64,11 +64,17 @@
 
 [data-ui-style="liquidGlass"] .lg-glass-popup,
 [data-ui-style="liquidGlass"] .bg-surface-bright {
-  background: color-mix(in srgb, var(--color-surface-bright, #232327) 48%, transparent) !important;
-  border: 1px solid color-mix(in srgb, white 18%, transparent);
+  background: rgb(var(--s-surface-bright) / 0.58) !important;
+  border: 1px solid var(--lg-glass-border);
   backdrop-filter: blur(28px) saturate(180%);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   box-shadow:
-    0 16px 48px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 16px 48px rgb(0 0 0 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+[data-ui-style="liquidGlass"] .lg-playerbar {
+  background: rgb(var(--s-surface-panel) / 0.42);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
 }

@@ -18,6 +18,7 @@ const { position, duration } = storeToRefs(status);
 const { formatTooltip, snapToNearestLyric } = useProgressLyric();
 
 const { isCompact } = useResponsiveLayout();
+const isLiquidGlass = computed(() => settings.appearance.uiStyle === "liquidGlass");
 /** 浮动模式或窄窗口统一使用紧凑布局 */
 const useCompactLayout = computed(
   () => settings.appearance.layoutMode === "floating" || isCompact.value,
@@ -107,7 +108,9 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
         :min="0"
         :max="duration"
         :step="100"
-        :track-height="3"
+        :track-height="isLiquidGlass ? 4 : 3"
+        :hover-track-height="isLiquidGlass ? 7 : undefined"
+        :hide-thumb="isLiquidGlass"
         :thumb-size="10"
         :always-show-thumb="false"
         :show-popover="showTooltip"
@@ -129,7 +132,9 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
         :min="0"
         :max="duration"
         :step="100"
-        :track-height="3"
+        :track-height="isLiquidGlass ? 4 : 3"
+        :hover-track-height="isLiquidGlass ? 7 : undefined"
+        :hide-thumb="isLiquidGlass"
         :thumb-size="12"
         :always-show-thumb="false"
         :show-popover="showTooltip"

@@ -4,6 +4,7 @@ import { useSettingsDialog } from "@/settings/useSettingsDialog";
 import { useSettingsStore } from "@/stores/settings";
 import { openExternal } from "@/utils/url";
 import { REPO_URL, REPO_NAME, APP_VERSION, IS_APPX } from "@/utils/config";
+import LiquidGlassSubpage from "@/components/settings/custom/LiquidGlassSubpage.vue";
 
 const { open, initialCategory, initialHighlight, rememberCategory } = useSettingsDialog();
 
@@ -11,7 +12,10 @@ const { open, initialCategory, initialHighlight, rememberCategory } = useSetting
 useSettingsStore().syncSystem();
 const { t } = useI18n();
 
+const settingsStore = useSettingsStore();
 const activeId = ref(initialCategory.value);
+const activeSubpage = ref<string | null>(null);
+provide("settings-subpage", activeSubpage);
 const highlightKey = ref(initialHighlight.value);
 const scrollRef = ref<HTMLElement>();
 const isSearchActive = ref(false);
@@ -31,6 +35,7 @@ const sectionStartIndices = computed(() => {
 
 const onCategorySelect = (id: string) => {
   activeId.value = id;
+  activeSubpage.value = null;
   highlightKey.value = undefined;
   rememberCategory(id);
   nextTick(() => scrollRef.value?.scrollTo({ top: 0 }));
@@ -126,7 +131,11 @@ watch(
       ref="scrollRef"
       class="flex-1 overflow-y-auto [scrollbar-gutter:stable] bg-surface py-6 px-8"
     >
-      <div v-if="activeCategory" :key="activeCategory.id" class="animate-fade-in">
+      <LiquidGlassSubpage
+        v-if="activeSubpage === 'liquidGlass' && settingsStore.appearance.uiStyle === 'liquidGlass'"
+        @back="activeSubpage = null"
+      />
+      <div v-else-if="activeCategory" :key="activeCategory.id" class="animate-fade-in">
         <component
           :is="activeCategory.component"
           v-if="activeCategory.component"

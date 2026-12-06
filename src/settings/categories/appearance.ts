@@ -4,6 +4,7 @@ import { useThemeStore } from "@/stores/theme";
 import FontConfig from "@/components/settings/custom/FontConfig.vue";
 import BackgroundImagePicker from "@/components/settings/custom/BackgroundImagePicker.vue";
 import SidebarCustomizeConfig from "@/components/settings/custom/SidebarCustomizeConfig.vue";
+import LiquidGlassEntryRow from "@/components/settings/custom/LiquidGlassEntryRow.vue";
 import IconLucidePalette from "~icons/lucide/palette";
 
 const appearanceCategory: SettingCategory = {
@@ -30,15 +31,11 @@ const appearanceCategory: SettingCategory = {
           },
         },
         {
-          key: "liquidGlassOpacity",
-          type: "select",
+          key: "liquidGlassMaterial",
+          type: "custom",
+          fullWidth: true,
+          component: LiquidGlassEntryRow,
           binding: { store: "settings", path: "appearance.liquidGlassOpacity" },
-          options: [
-            { value: 0.3, labelKey: "settings.liquidGlassOpacity.clearLabel" },
-            { value: 0.5, labelKey: "settings.liquidGlassOpacity.defaultLabel" },
-            { value: 0.7, labelKey: "settings.liquidGlassOpacity.tintedLabel" },
-            { value: 0.85, labelKey: "settings.liquidGlassOpacity.tintedLabel" },
-          ],
           defaultValue: 0.5,
           visible: () => useSettingsStore().appearance.uiStyle === "liquidGlass",
         },

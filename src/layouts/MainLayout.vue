@@ -220,7 +220,12 @@ const playerBarInnerClass = computed(() => {
     leave-to-class="translate-y-full"
   >
     <div v-if="showPlayerBar" :class="playerBarWrapperClass">
-      <footer :class="playerBarInnerClass">
+      <footer
+        :class="[
+          playerBarInnerClass,
+          settings.appearance.uiStyle === 'liquidGlass' ? 'lg-playerbar' : '',
+        ]"
+      >
         <PlayerBar />
       </footer>
     </div>
