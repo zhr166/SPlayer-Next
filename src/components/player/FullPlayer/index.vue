@@ -25,6 +25,19 @@ const settings = useSettingsStore();
 const { isPlaying, isPlayerExpanded } = storeToRefs(status);
 const { isPortrait } = usePortraitMode();
 
+/** 播放器进出场期间临时关闭大面积液态玻璃滤镜，减少合成开销 */
+watch(
+  playerTransitionActive,
+  (active) => {
+    document.documentElement.dataset.lgAnimating = active ? "true" : "";
+  },
+  { immediate: true },
+);
+
+onBeforeUnmount(() => {
+  delete document.documentElement.dataset.lgAnimating;
+});
+
 const lyricMounted = ref(false);
 const lyricReady = ref(false);
 const contentPrepared = ref(false);
