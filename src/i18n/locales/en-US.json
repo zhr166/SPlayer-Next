@@ -3021,10 +3021,34 @@
     },
     "liquidGlassOpacity": {
       "label": "Liquid Glass Tint",
-      "description": "Adjust Clear optics and Tinted contrast",
+      "description": "Adjust Liquid Glass between Clear optics and Tinted contrast (default 50%)",
       "clearLabel": "Clear",
       "defaultLabel": "Default",
-      "tintedLabel": "Tinted"
+      "tintedLabel": "Tinted",
+      "hint": "\"Clear\" is more translucent; \"Tinted\" increases opacity and improves contrast for content and controls.",
+      "previewTitle": "Apple Music · Liquid Glass",
+      "previewSubtitle": "Drag the slider to preview Clear optics vs. Tinted legibility live",
+      "previewButton": "Optical Preview"
+    },
+    "liquidGlassSubpage": {
+      "showMap": "Switch to Map Scene",
+      "showScene": "Switch to Photo Scene",
+      "resetScroll": "Reset Scroll Position",
+      "scrollHint": "Drag the preview backdrop to test real-time Liquid Glass refraction and contrast"
+    },
+    "liquidGlassAccent": {
+      "followThemeLabel": "Follow Global Theme Color",
+      "followThemeDesc": "Enabled by default; adapts dock and Liquid Glass accents to the current theme or cover color",
+      "presetLabel": "Accent Color Preset",
+      "multicolor": "Multicolor",
+      "blue": "Blue",
+      "purple": "Purple",
+      "pink": "Pink",
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "graphite": "Graphite"
     }
   },
   "collection": {
