@@ -288,6 +288,11 @@ onBeforeUnmount(() => {
   opacity: 0;
   transform: translateY(14px);
 }
+
+/* AM 布局按钮去掉圆形/圆角底边 */
+:deep(.s-button) {
+  border-radius: 0 !important;
+}
 </style>
 
 <style scoped>
