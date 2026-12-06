@@ -61,6 +61,8 @@
     "streaming": {
       "title": "Streaming Servers",
       "subtitle": "Connect to Subsonic-compatible services, Jellyfin or Emby for seamless access to your home music server.",
+      "moreBlur": "More blurred",
+      "moreClear": "More transparent",
       "hint": "After finishing setup, head to Settings → Media Sources → Streaming to add a server and test the connection.",
       "servers": {
         "subsonic": "Subsonic",

@@ -331,6 +331,13 @@ onBeforeUnmount(() => {
           <span class="w-9 shrink-0 text-xs tabular-nums text-on-surface-variant/60">100%</span>
         </div>
 
+        <div
+          class="flex items-center justify-between px-1 -mt-1 text-[11px] leading-none text-on-surface-variant/55"
+        >
+          <span>← {{ t("settings.liquidGlassOpacity.moreBlur") }}</span>
+          <span>{{ t("settings.liquidGlassOpacity.moreClear") }} →</span>
+        </div>
+
         <p class="m-0 px-1 text-xs leading-relaxed text-on-surface-variant/75">
           {{ t("settings.liquidGlassOpacity.hint") }}（{{ percent }}% · {{ modeLabel }}）
         </p>
