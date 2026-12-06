@@ -174,9 +174,9 @@ onBeforeUnmount(() => {
         <AppleControls />
       </div>
       <!-- 右侧工具、歌词、评论与队列 -->
-      <div class="absolute inset-x-0 top-14 bottom-16 z-10">
+      <div class="pointer-events-none absolute inset-x-0 top-14 bottom-16 z-10">
         <!-- 右上歌词工具 -->
-        <div class="absolute top-0 right-3.5 z-30">
+        <div class="pointer-events-auto absolute top-0 right-3.5 z-30">
           <AppleLyricTools />
         </div>
         <!-- 右侧歌词 -->
@@ -184,7 +184,7 @@ onBeforeUnmount(() => {
           class="group absolute inset-y-0 right-0 w-[55%] pr-20 flex flex-col transition-opacity duration-500 ease-[cubic-bezier(0.5,0,0.5,1)]"
           :class="[
             lyricVisible && commentsMode !== 'full'
-              ? 'opacity-100'
+              ? 'opacity-100 pointer-events-auto'
               : 'opacity-0 pointer-events-none',
             lyricTransitioning && '[will-change:opacity]',
           ]"
@@ -193,11 +193,15 @@ onBeforeUnmount(() => {
           <LyricActions />
         </div>
         <!-- 全屏内嵌评论：AM 布局与经典模式一致 -->
-        <PlayerComments :mode="commentsMode === 'full' ? 'full' : 'half'" width="45%" />
+        <PlayerComments
+          class="pointer-events-auto"
+          :mode="commentsMode === 'full' ? 'full' : 'half'"
+          width="45%"
+        />
         <!-- 播放队列 -->
         <div
           class="absolute inset-y-0 right-0 w-[55%] pl-4 py-6 flex items-center"
-          :class="status.fullQueueOpen ? '' : 'pointer-events-none'"
+          :class="status.fullQueueOpen ? 'pointer-events-auto' : 'pointer-events-none'"
         >
           <!-- 封面需移开时延后淡入 -->
           <Transition
