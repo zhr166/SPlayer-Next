@@ -4,6 +4,7 @@ import type { PlayerLayout } from "@/types/settings";
 import { useStatusStore } from "@/stores/status";
 import { useSettingsStore } from "@/stores/settings";
 import { useImmersiveMode } from "@/composables/useImmersiveMode";
+import { usePortraitMode } from "@/composables/usePortraitMode";
 import { playerTransitionActive, switchPlayerLayout } from "@/services/playerTransition";
 import { fullPlayerContextKey } from "./context";
 import ClassicLayout from "./layouts/standard/ClassicLayout.vue";
@@ -22,6 +23,7 @@ const LAYOUTS: Record<PlayerLayout, Component> = {
 const status = useStatusStore();
 const settings = useSettingsStore();
 const { isPlaying, isPlayerExpanded } = storeToRefs(status);
+const { isPortrait } = usePortraitMode();
 
 const lyricMounted = ref(false);
 const lyricReady = ref(false);
@@ -37,6 +39,8 @@ const contentActive = computed(
 
 /** 实际渲染的布局，与设置解耦以便在切换前截取旧快照 */
 const layout = ref(settings.player.layout);
+/** 竖屏窗口固定使用 AM 布局 */
+const activeLayout = computed<PlayerLayout>(() => (isPortrait.value ? "apple" : layout.value));
 watch(
   () => settings.player.layout,
   (value) => switchPlayerLayout(() => (layout.value = value)),
@@ -172,10 +176,12 @@ provide(fullPlayerContextKey, {
       >
         <PlayerBackground :visible="playerVisible" :active="visualizerMounted" />
         <BottomSpectrum
-          v-if="isPlayerExpanded && visualizerMounted && settings.player.enableSpectrum"
+          v-if="
+            isPlayerExpanded && visualizerMounted && settings.player.enableSpectrum && !isPortrait
+          "
           :show="isPlaying && immersive"
         />
-        <component :is="LAYOUTS[layout]" />
+        <component :is="LAYOUTS[activeLayout]" />
       </div>
     </Transition>
   </Teleport>
