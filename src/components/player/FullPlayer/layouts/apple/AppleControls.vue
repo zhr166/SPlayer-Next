@@ -3,7 +3,6 @@ import type { Artist } from "@shared/types/player";
 import ExplicitTag from "@/components/list/ExplicitTag.vue";
 import { useStatusStore } from "@/stores/status";
 import { useMediaStore } from "@/stores/media";
-import { useKaraokeVocal } from "@/composables/useKaraokeVocal";
 import { useSettingsStore } from "@/stores/settings";
 import { useFavorite } from "@/composables/useFavorite";
 import { useTimeFormat } from "@/composables/useTimeFormat";
@@ -26,7 +25,6 @@ import {
 import { setPlayerExpanded } from "@/services/playerTransition";
 import type { DropdownMenuItem } from "@/components/ui/SDropdownMenu.vue";
 import IconLucideMic from "~icons/lucide/mic";
-import IconLucideMic2 from "~icons/lucide/mic-2";
 import IconLucideDisc3 from "~icons/lucide/disc-3";
 import "./amllMediaButton.css";
 
@@ -34,7 +32,6 @@ const { t } = useI18n();
 const status = useStatusStore();
 const media = useMediaStore();
 const settings = useSettingsStore();
-const { enabled: karaokeEnabled, toggle: toggleKaraoke } = useKaraokeVocal();
 const fav = useFavorite();
 const { isPlaying, isLoading, duration, repeatMode, shuffleMode, heartMode, fmMode } =
   storeToRefs(status);
@@ -298,18 +295,6 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
           </template>
         </SDropdownMenu>
       </div>
-      <SButton
-        v-if="hasTrack"
-        type="cover"
-        variant="secondary"
-        circle
-        :size="32"
-        :title="t('settings.karaokeEnabled.label')"
-        :class="karaokeEnabled ? 'text-primary' : ''"
-        @click="toggleKaraoke()"
-      >
-        <template #icon><IconLucideMic2 /></template>
-      </SButton>
       <SButton
         v-if="displayTrack?.source !== 'plugin'"
         type="cover"
