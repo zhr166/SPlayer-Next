@@ -9,6 +9,9 @@ import { useSettingsStore } from "@/stores/settings";
 import * as queueStore from "@/stores/queue";
 import * as player from "@/core/player";
 import { useMotionCoverRevision } from "@/composables/useMotionCoverRevision";
+import MotionCoverAmbient from "./MotionCoverAmbient.vue";
+
+const props = withDefaults(defineProps<{ ambient?: boolean }>(), { ambient: false });
 
 const media = useMediaStore();
 const motionRevision = useMotionCoverRevision();
@@ -319,6 +322,12 @@ onBeforeUnmount(() => {
 <template>
   <!-- 外观由布局决定，这里只负责高清封面加载与共享过渡标记 -->
   <div data-player-cover="full" class="relative overflow-hidden shrink-0">
+    <MotionCoverAmbient
+      v-if="props.ambient && motion && motionReady && status.isPlayerExpanded"
+      :video="videoRef"
+      :active="status.isPlaying && visibility === 'visible'"
+      class="motion-cover-ambient"
+    />
     <!-- 切歌交叉淡入 -->
     <TransitionGroup :css="false" @enter="onLayerEnter" @after-enter="layers = layers.slice(-1)">
       <DetailCover
@@ -348,3 +357,46 @@ onBeforeUnmount(() => {
     </Transition>
   </div>
 </template>
+
+<style scoped>
+.motion-cover-ambient {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.motion-cover-ambient-far,
+.motion-cover-ambient-near {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.motion-cover-ambient-far {
+  z-index: 0;
+  filter: blur(48px) brightness(0.72);
+}
+
+.motion-cover-ambient-near {
+  z-index: 1;
+  filter: blur(12px);
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      black var(--motion-cover-near-radius),
+      black calc(100% - var(--motion-cover-near-radius)),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      black var(--motion-cover-near-radius),
+      black calc(100% - var(--motion-cover-near-radius)),
+      transparent
+    );
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+</style>

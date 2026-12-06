@@ -30,7 +30,7 @@ const lyricVisible = computed(() => hasLyric.value && !status.fullQueueOpen);
     leave-to-class="opacity-0"
   >
     <div v-if="commentsMode === 'off'" class="absolute inset-y-0 left-0 w-[60%] -z-1">
-      <PlayerCover class="full-cover size-full" />
+      <PlayerCover class="full-cover size-full" ambient />
     </div>
   </Transition>
   <!-- 顶/底栏渐变遮罩 -->
