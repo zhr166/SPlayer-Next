@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useSettingsStore } from "@/stores/settings";
+
+const settings = useSettingsStore();
 defineOptions({ name: "Home" });
 
 import type { Track } from "@shared/types/player";
@@ -95,7 +98,10 @@ const playAlbum = (item: CoverItem): void => {
 </script>
 
 <template>
-  <div class="h-full overflow-y-auto [scrollbar-gutter:stable]">
+  <div
+    class="h-full overflow-y-auto [scrollbar-gutter:stable]"
+    :class="settings.appearance.uiStyle === 'liquidGlass' ? 'lg-page' : ''"
+  >
     <div
       class="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 pt-6"
       :class="isFloatingBar ? 'pb-28' : 'pb-10'"

@@ -400,7 +400,10 @@ const playPlaylist = (item: CoverItem): void => {
 </script>
 
 <template>
-  <div class="flex flex-col h-full">
+  <div
+    class="flex flex-col h-full"
+    :class="settings.appearance.uiStyle === 'liquidGlass' ? 'lg-page' : ''"
+  >
     <!-- 顶栏 -->
     <div class="shrink-0 px-5 pb-2">
       <div class="mt-2 mb-4 flex items-end justify-between gap-4">

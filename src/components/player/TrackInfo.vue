@@ -5,6 +5,7 @@ import { useSettingsStore } from "@/stores/settings";
 import { navigateToArtist } from "@/utils/navigate";
 import { getValidArtists } from "@shared/utils/track";
 import { setPlayerExpanded } from "@/services/playerTransition";
+import { useLiquidGlassEl } from "@/composables/useLiquidGlassEl";
 
 withDefaults(
   defineProps<{
@@ -16,6 +17,8 @@ withDefaults(
 
 const media = useMediaStore();
 const settings = useSettingsStore();
+const coverRef = ref<HTMLElement | null>(null);
+useLiquidGlassEl(coverRef, { filterId: "lgRow", fixed: false });
 
 /** 当前歌曲中可展示的歌手 */
 const artists = computed(() => getValidArtists(media.track?.artists));
@@ -33,6 +36,7 @@ const isArtistLinkable = (artist: Artist): boolean => {
   <div class="flex items-center min-w-0" :class="compact ? 'gap-2' : 'gap-3'">
     <!-- 封面 -->
     <div
+      ref="coverRef"
       class="relative shrink-0 rounded-lg overflow-hidden cursor-pointer group"
       :class="compact ? 'size-10 shadow-sm' : 'size-14'"
       @click="setPlayerExpanded(true)"
