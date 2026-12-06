@@ -112,21 +112,22 @@ const goToAlbum = (): void => {
 const artistMenuItems = computed<DropdownMenuItem[]>(() => {
   const items: DropdownMenuItem[] = [];
   for (const artist of artists.value) {
-    if (!isArtistLinkable(artist)) continue;
     items.push({
       key: `artist:${artist.id ?? artist.name}`,
       label: t("player.artistAlbumLinks.artist"),
       description: artist.name,
       icon: markRaw(IconLucideMic),
+      disabled: !isArtistLinkable(artist),
     });
   }
   const album = albumTarget.value;
-  if (album && isAlbumLinkable.value) {
+  if (album) {
     items.push({
       key: "album",
       label: t("player.artistAlbumLinks.album"),
       description: album.name,
       icon: markRaw(IconLucideDisc3),
+      disabled: !isAlbumLinkable.value,
       separator: items.length > 0,
     });
   }
@@ -136,13 +137,13 @@ const artistMenuItems = computed<DropdownMenuItem[]>(() => {
 /** 处理歌手行菜单选择 */
 const onArtistMenuSelect = (key: string): void => {
   if (key === "album") {
-    goToAlbum();
+    if (isAlbumLinkable.value) goToAlbum();
     return;
   }
   if (!key.startsWith("artist:")) return;
   const id = key.slice("artist:".length);
   const artist = artists.value.find((item) => String(item.id ?? item.name) === id);
-  if (artist) goToArtist(artist);
+  if (artist && isArtistLinkable(artist)) goToArtist(artist);
 };
 
 const quality = computed(() => media.detail?.quality ?? displayTrack.value?.quality);
