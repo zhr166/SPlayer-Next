@@ -152,6 +152,8 @@ const lyricSubFontSize = computed(() => {
         '--lp-sub-font-size': lyricSubFontSize,
         '--lp-color': settings.lyric.lyricBlendMode === 'apple-music' ? '#ffffff' : undefined,
         '--lp-sub-opacity': settings.lyric.lyricBlendMode === 'apple-music' ? '0.36' : undefined,
+        '--lp-bg-active-opacity':
+          settings.lyric.lyricBlendMode === 'apple-music' ? '0.36' : undefined,
         '--amll-lp-color': settings.lyric.lyricBlendMode === 'apple-music' ? '#ffffff' : undefined,
         fontWeight: String(settings.lyric.fontWeight),
         fontFamily: settings.lyric.fontFamily || undefined,
@@ -256,5 +258,11 @@ const lyricSubFontSize = computed(() => {
   opacity: 1 !important;
   color: #ffffff !important;
   --ba: 1 !important;
+}
+
+/* Apple Music：翻译与背景歌词统一为 36% 亮度 */
+.lyric-area[data-lyric-blend="apple-music"] :deep(.lp-sub),
+.lyric-area[data-lyric-blend="apple-music"] :deep(.lp-line-bg) {
+  opacity: 0.36 !important;
 }
 </style>

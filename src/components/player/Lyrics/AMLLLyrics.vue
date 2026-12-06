@@ -938,6 +938,10 @@ defineExpose({
   opacity: 0 !important;
 }
 
+.amll-lyrics-container.is-apple-music-blend :deep([class*="lyricBgLine"]) {
+  opacity: 0.36 !important;
+}
+
 .amll-lyrics-container.is-apple-music-blend :deep([class*="lyricSubLine"]) {
   opacity: 0.36 !important;
   color: #ffffff !important;
