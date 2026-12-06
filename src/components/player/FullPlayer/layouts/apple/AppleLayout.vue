@@ -75,30 +75,39 @@ const toggleQueue = (): void => {
   <div class="app-no-drag absolute top-4 left-1/2 -translate-x-1/2 z-20">
     <AppleThumb />
   </div>
-  <div class="absolute top-14 inset-x-0 bottom-16">
-    <!-- 横屏沉浸封面背景 -->
-    <div v-if="landscapeImmersive" class="landscape-immersive-bg absolute inset-0 -z-1">
-      <SImg
-        v-if="media.track?.cover"
-        :src="media.track.cover"
-        :alt="media.track.title ?? ''"
-        class="size-full object-cover"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-black/25 via-black/45 to-surface/95" />
-    </div>
-    <!-- 左侧封面与控制 -->
+  <div class="landscape-root absolute top-14 inset-x-0 bottom-16">
+    <!-- 左侧可变形封面舞台：方形卡片 ↔ 左上角羽化沉浸封面 -->
     <div
-      class="absolute inset-y-0 left-0 w-[45%] flex items-center justify-center transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.5,0,0.5,1)]"
-      :class="status.fullCommentsOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'"
-      :style="{ transform: infoCentered ? 'translateX(calc(50vw - 50%))' : undefined }"
+      class="landscape-cover-stage pointer-events-none"
+      :data-immersive="landscapeImmersive ? 'true' : 'false'"
+      :data-solo="!landscapeImmersive && infoCentered ? 'true' : 'false'"
+      :data-paused="!landscapeImmersive && !isPlaying ? 'true' : 'false'"
+      :class="status.fullCommentsOpen ? 'opacity-0' : 'opacity-100'"
     >
-      <div class="w-[min(50vh,38vw)] flex flex-col items-center gap-[4vh]">
+      <div
+        class="landscape-cover-mask relative size-full overflow-hidden rounded-[inherit]"
+        :class="{ 'landscape-cover-mask--active': landscapeImmersive }"
+        :data-immersive="landscapeImmersive ? 'true' : 'false'"
+      >
         <PlayerCover
-          class="w-full aspect-square rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.3)] [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
-          :class="isPlaying ? 'scale-100' : 'scale-90'"
+          class="size-full [&_img]:!object-cover [&_video]:!object-cover"
+          :class="!landscapeImmersive && !isPlaying ? 'scale-95' : 'scale-100'"
         />
-        <AppleControls />
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent via-45% to-black/50 transition-opacity duration-600"
+          :class="landscapeImmersive ? 'opacity-100' : 'opacity-0'"
+        />
       </div>
+    </div>
+
+    <!-- 左侧播控栏：沉浸态下移到底缘 -->
+    <div
+      class="landscape-controls-stage"
+      :data-immersive="landscapeImmersive ? 'true' : 'false'"
+      :data-solo="!landscapeImmersive && infoCentered ? 'true' : 'false'"
+      :class="status.fullCommentsOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'"
+    >
+      <AppleControls />
     </div>
     <!-- 右侧歌词 -->
     <div
@@ -184,5 +193,105 @@ const toggleQueue = (): void => {
 .landscape-immersive-bg :deep(img) {
   transform: scale(1.08);
   filter: saturate(1.15) brightness(0.72) blur(2px);
+}
+</style>
+
+<style scoped>
+.landscape-root {
+  --apple-left-inset: clamp(44px, 5vw, 84px);
+  --apple-col-w: min(48vh, 34vw);
+  --apple-stack-top: max(40px, calc(40px + (100% - 80px - var(--apple-col-w) - 3.2vh - 220px) / 2));
+  --apple-solo-shift: calc(50vw - var(--apple-col-w) / 2 - var(--apple-left-inset));
+}
+
+.landscape-cover-stage {
+  position: absolute;
+  top: var(--apple-stack-top);
+  left: var(--apple-left-inset);
+  width: var(--apple-col-w);
+  height: var(--apple-col-w);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+  z-index: 10;
+  transition:
+    top 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.5, 0, 0.5, 1);
+}
+
+.landscape-cover-stage[data-solo="true"] {
+  transform: translateX(var(--apple-solo-shift));
+}
+
+.landscape-cover-stage[data-paused="true"] {
+  transform: translateX(0) scale(0.91);
+}
+
+.landscape-cover-stage[data-solo="true"][data-paused="true"] {
+  transform: translateX(var(--apple-solo-shift)) scale(0.91);
+}
+
+.landscape-cover-stage[data-immersive="true"] {
+  top: 0;
+  left: 0;
+  width: min(52%, 76vh);
+  height: 72%;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  z-index: 0;
+}
+
+.landscape-cover-mask {
+  --immersive-feather: 0;
+  transition: --immersive-feather 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landscape-cover-mask[data-immersive="true"] {
+  --immersive-feather: 1;
+}
+
+.landscape-cover-mask--active {
+  mask-image:
+    linear-gradient(
+      to right,
+      rgb(0 0 0 / 1) 0%,
+      rgb(0 0 0 / 1) 66%,
+      rgb(0 0 0 / calc(1 - 0.32 * var(--immersive-feather))) 80%,
+      rgb(0 0 0 / calc(1 - 0.78 * var(--immersive-feather))) 92%,
+      rgb(0 0 0 / calc(1 - var(--immersive-feather))) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 1) 0%,
+      rgb(0 0 0 / 1) 54%,
+      rgb(0 0 0 / calc(1 - 0.3 * var(--immersive-feather))) 72%,
+      rgb(0 0 0 / calc(1 - 0.78 * var(--immersive-feather))) 88%,
+      rgb(0 0 0 / calc(1 - var(--immersive-feather))) 100%
+    );
+  mask-composite: intersect;
+}
+
+.landscape-controls-stage {
+  position: absolute;
+  top: calc(var(--apple-stack-top) + var(--apple-col-w) + 3.2vh);
+  left: var(--apple-left-inset);
+  width: var(--apple-col-w);
+  z-index: 10;
+  transition:
+    top 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.5, 0, 0.5, 1);
+}
+
+.landscape-controls-stage[data-solo="true"] {
+  transform: translateX(var(--apple-solo-shift));
+}
+
+.landscape-controls-stage[data-immersive="true"] {
+  top: calc(100% - clamp(84px, 10.5vh, 112px) - 220px);
+  transform: none;
 }
 </style>
