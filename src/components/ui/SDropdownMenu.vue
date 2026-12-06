@@ -44,6 +44,8 @@ const props = withDefaults(
     cover?: boolean;
     /** 是否使用 Liquid Glass vendor 菜单 */
     glass?: boolean;
+    /** 触发元素外层 class */
+    triggerClass?: string;
   }>(),
   {
     side: "bottom",
@@ -51,6 +53,7 @@ const props = withDefaults(
     sideOffset: 4,
     cover: false,
     glass: true,
+    triggerClass: "",
   },
 );
 
@@ -283,7 +286,11 @@ const menuItemClass = computed(() =>
 
 <template>
   <template v-if="isLiquidGlass && visibleItems.length > 0">
-    <div ref="glassMenuHostRef" class="lg-widget-host inline-flex items-center">
+    <div
+      ref="glassMenuHostRef"
+      class="lg-widget-host inline-flex items-center"
+      :class="triggerClass"
+    >
       <div ref="customTriggerRef" class="inline-flex items-center">
         <slot name="trigger" />
       </div>
@@ -295,7 +302,7 @@ const menuItemClass = computed(() =>
     </div>
   </template>
   <DropdownMenuRoot v-else @update:open="onOpenChange">
-    <DropdownMenuTrigger as="div" class="inline-flex">
+    <DropdownMenuTrigger as="div" class="inline-flex" :class="triggerClass">
       <slot name="trigger" />
     </DropdownMenuTrigger>
 
