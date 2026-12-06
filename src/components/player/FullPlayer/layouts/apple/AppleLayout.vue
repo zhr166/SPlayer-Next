@@ -16,8 +16,17 @@ const media = useMediaStore();
 const settings = useSettingsStore();
 const { isPortrait } = usePortraitMode();
 const portraitCoverRef = ref<HTMLElement | null>(null);
+const collapseHandleRef = ref<HTMLElement | null>(null);
 
 /** 竖屏封面手势：左右切歌，下滑收起播放器 */
+useSwipeGesture(collapseHandleRef, {
+  threshold: 42,
+  ignoreInteractiveTargets: false,
+  onSwipe: (direction) => {
+    if (direction === "down") setPlayerExpanded(false);
+  },
+});
+
 useSwipeGesture(portraitCoverRef, {
   threshold: 52,
   onSwipe: (direction) => {
