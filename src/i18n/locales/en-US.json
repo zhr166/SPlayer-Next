@@ -14,6 +14,8 @@
   },
   "onboarding": {
     "next": "Next",
+    "lyricTools": "Lyric Tools",
+    "airdrop": "AirDrop",
     "back": "Back",
     "finish": "Finish",
     "footer": "You can adjust anything skipped here anytime in Settings",
