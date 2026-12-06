@@ -223,3 +223,10 @@ const {
   </div>
   <PlaylistPickerDialog v-model:open="pickerOpen" :mode="pickerMode" :tracks="pickerTracks" />
 </template>
+
+<style scoped>
+/* 底栏按钮去掉圆形底边 */
+:deep(.s-button) {
+  border-radius: 0 !important;
+}
+</style>
