@@ -264,36 +264,38 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
           {{ displayTrack?.title }}
           <ExplicitTag :explicit="displayTrack?.explicit" tinted class="ml-1" />
         </SMarquee>
-        <SDropdownMenu
-          :items="artistMenuItems"
-          cover
-          side="top"
-          align="start"
-          trigger-class="block w-full min-w-0"
-          @select="onArtistMenuSelect"
-        >
-          <template #trigger>
-            <button
-              type="button"
-              class="app-no-drag flex w-full min-w-0 select-none items-baseline gap-x-1.5 appearance-none border-0 bg-transparent p-0 text-left tracking-[0.4px] text-cover/45 transition-colors hover:text-cover/70"
-            >
-              <SMarquee
-                :start-at="marqueeStartAt"
-                :pause="APPLE_MARQUEE_PAUSE_MS"
-                curve="apple"
-                class="w-full min-w-0"
-              >
-                <template v-if="artists.length">
-                  <template v-for="(artist, index) in artists" :key="artist.id ?? artist.name">
-                    <span v-if="index > 0" class="mr-1">,</span>
-                    <span>{{ artist.name }}</span>
-                  </template>
-                </template>
-                <template v-else>{{ t("playlist.unknownArtist") }}</template>
-              </SMarquee>
-            </button>
-          </template>
-        </SDropdownMenu>
+        <div class="group relative min-w-0">
+          <SMarquee
+            :start-at="marqueeStartAt"
+            :pause="APPLE_MARQUEE_PAUSE_MS"
+            curve="apple"
+            class="pointer-events-none w-full min-w-0 tracking-[0.4px] text-cover/45 transition-colors group-hover:text-cover/70"
+          >
+            <template v-if="artists.length">
+              <template v-for="(artist, index) in artists" :key="artist.id ?? artist.name">
+                <span v-if="index > 0" class="mr-1">,</span>
+                <span>{{ artist.name }}</span>
+              </template>
+            </template>
+            <template v-else>{{ t("playlist.unknownArtist") }}</template>
+          </SMarquee>
+          <SDropdownMenu
+            :items="artistMenuItems"
+            cover
+            side="top"
+            align="start"
+            trigger-class="absolute inset-0"
+            @select="onArtistMenuSelect"
+          >
+            <template #trigger>
+              <button
+                type="button"
+                class="app-no-drag absolute inset-0 size-full appearance-none border-0 bg-transparent p-0"
+                :aria-label="t('playlist.unknownArtist')"
+              />
+            </template>
+          </SDropdownMenu>
+        </div>
       </div>
       <SButton
         v-if="displayTrack?.source !== 'plugin'"

@@ -105,7 +105,8 @@ onBeforeUnmount(() => {
             :data-immersive="portraitImmersive ? 'true' : 'false'"
           >
             <PlayerCover
-              class="size-full overflow-hidden rounded-[inherit]"
+              class="size-full overflow-hidden rounded-[inherit] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+              :class="isPlaying ? 'scale-100' : 'scale-90'"
               @motion-ready="portraitMotionReady = $event"
             />
             <div
