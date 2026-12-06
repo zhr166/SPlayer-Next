@@ -199,6 +199,7 @@ const resetLyricOffset = (): void => writeOffset(0);
         <SCheckbox
           v-model:checked="settings.lyric.showTranslation"
           size="small"
+          cover
           :disabled="!hasTranslation"
           :label="
             t(
@@ -211,6 +212,7 @@ const resetLyricOffset = (): void => writeOffset(0);
         <SCheckbox
           v-model:checked="settings.lyric.showRomanization"
           size="small"
+          cover
           :disabled="!hasPronunciation"
           :label="
             t(
