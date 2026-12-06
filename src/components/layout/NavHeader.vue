@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useSettingsDialog } from "@/settings/useSettingsDialog";
+import { useLiquidGlassEl } from "@/composables/useLiquidGlassEl";
 import { useWindowControls } from "@/composables/useWindowControls";
 import { useThemeStore } from "@/stores/theme";
 import { useSettingsStore } from "@/stores/settings";
@@ -19,6 +20,8 @@ const { show: showSettings } = useSettingsDialog();
 const theme = useThemeStore();
 const settings = useSettingsStore();
 const isLiquidGlass = computed(() => settings.appearance.uiStyle === "liquidGlass");
+const navRef = ref<HTMLElement | null>(null);
+useLiquidGlassEl(navRef, { filterId: "lgRow" });
 const update = useUpdateStore();
 const { isBorderless } = useWindowControls();
 
@@ -54,6 +57,7 @@ const onMenuSelect = (key: string): void => {
 
 <template>
   <div
+    ref="navRef"
     class="flex items-center justify-between flex-1 h-full min-w-0 app-drag-region"
     :class="isLiquidGlass && 'lg-nav-header'"
   >

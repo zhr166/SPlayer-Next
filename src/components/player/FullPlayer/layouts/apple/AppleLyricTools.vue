@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useSettingsStore } from "@/stores/settings";
+import { useLiquidGlassEl } from "@/composables/useLiquidGlassEl";
 import { useKaraokeVocal } from "@/composables/useKaraokeVocal";
 
 const { t } = useI18n();
@@ -8,6 +9,7 @@ const { enabled: karaokeEnabled, sliderValue, setSliderValue, toggle } = useKara
 
 const open = ref(false);
 const rootRef = ref<HTMLElement | null>(null);
+useLiquidGlassEl(rootRef, { filterId: "lgIos27Circle" });
 
 /** 关闭弹层：点击外部或 Esc */
 const onDocumentPointerDown = (event: PointerEvent): void => {
