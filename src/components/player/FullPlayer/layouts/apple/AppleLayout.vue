@@ -17,6 +17,8 @@ const settings = useSettingsStore();
 const { isPortrait } = usePortraitMode();
 const portraitCoverRef = ref<HTMLElement | null>(null);
 const collapseHandleRef = ref<HTMLElement | null>(null);
+const portraitMotionReady = ref(false);
+const landscapeMotionReady = ref(false);
 
 /** 竖屏封面手势：左右切歌，下滑收起播放器 */
 useSwipeGesture(collapseHandleRef, {
@@ -51,16 +53,14 @@ const lyricVisible = computed(() => showLyric.value && hasLyric.value && !status
 const portraitImmersive = computed(
   () =>
     settings.player.portraitImmersiveCover !== "off" &&
-    (settings.player.portraitImmersiveCover === "always" ||
-      settings.player.motionCoverSource !== "off"),
+    (settings.player.portraitImmersiveCover === "always" || portraitMotionReady.value),
 );
 
 /** 横屏沉浸封面：always 或 dynamic 且存在动态封面时生效 */
 const landscapeImmersive = computed(
   () =>
     settings.player.landscapeImmersiveCover !== "off" &&
-    (settings.player.landscapeImmersiveCover === "always" ||
-      settings.player.motionCoverSource !== "off"),
+    (settings.player.landscapeImmersiveCover === "always" || landscapeMotionReady.value),
 );
 
 /** 全屏内嵌评论布局：off 关闭、half 左半屏、full 全屏 */
@@ -104,7 +104,10 @@ onBeforeUnmount(() => {
             class="portrait-cover-stage touch-pan-y"
             :data-immersive="portraitImmersive ? 'true' : 'false'"
           >
-            <PlayerCover class="size-full overflow-hidden rounded-[inherit]" />
+            <PlayerCover
+              class="size-full overflow-hidden rounded-[inherit]"
+              @motion-ready="portraitMotionReady = $event"
+            />
             <div
               class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35 transition-opacity duration-500"
               :class="portraitImmersive ? 'opacity-100' : 'opacity-0'"

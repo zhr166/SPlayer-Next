@@ -12,6 +12,7 @@ import { useMotionCoverRevision } from "@/composables/useMotionCoverRevision";
 import MotionCoverAmbient from "./MotionCoverAmbient.vue";
 
 const props = withDefaults(defineProps<{ ambient?: boolean }>(), { ambient: false });
+const emit = defineEmits<{ "motion-ready": [ready: boolean] }>();
 
 const media = useMediaStore();
 const motionRevision = useMotionCoverRevision();
@@ -181,6 +182,15 @@ watch(
   },
 );
 const videoRef = ref<HTMLVideoElement>();
+
+watch(motionReady, (ready) => emit("motion-ready", ready), { flush: "post" });
+watch(
+  motion,
+  (value) => {
+    if (!value) emit("motion-ready", false);
+  },
+  { flush: "post" },
+);
 
 watch(
   () =>

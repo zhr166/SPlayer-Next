@@ -70,21 +70,21 @@ const onVocalInput = (event: Event): void => {
     >
       <div
         v-if="open"
-        class="absolute right-0 top-11 z-30 w-64 rounded-2xl border border-cover/15 bg-cover/85 p-3 text-cover shadow-2xl backdrop-blur-2xl"
+        class="absolute right-0 top-11 z-30 w-64 rounded-2xl border border-on-surface/15 bg-surface-panel/90 p-3 text-on-surface shadow-2xl backdrop-blur-2xl"
       >
-        <p class="px-1 pb-2 text-xs font-medium text-cover/55">
+        <p class="px-1 pb-2 text-xs font-medium text-on-surface/55">
           {{ t("player.lyricTools") }}
         </p>
 
         <button
           type="button"
-          class="flex w-full items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-cover/10"
+          class="flex w-full items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-on-surface/10"
           @click="toggleTranslation"
         >
           <span>{{ t("settings.showTranslation.label") }}</span>
           <span
             class="h-5 w-9 rounded-full p-0.5 transition-colors"
-            :class="settings.lyric.showTranslation ? 'bg-primary' : 'bg-cover/20'"
+            :class="settings.lyric.showTranslation ? 'bg-primary' : 'bg-on-surface/20'"
           >
             <span
               class="block size-4 rounded-full bg-white transition-transform"
@@ -95,13 +95,13 @@ const onVocalInput = (event: Event): void => {
 
         <button
           type="button"
-          class="flex w-full items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-cover/10"
+          class="flex w-full items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-on-surface/10"
           @click="toggleRomanization"
         >
           <span>{{ t("settings.showRomanization.label") }}</span>
           <span
             class="h-5 w-9 rounded-full p-0.5 transition-colors"
-            :class="settings.lyric.showRomanization ? 'bg-primary' : 'bg-cover/20'"
+            :class="settings.lyric.showRomanization ? 'bg-primary' : 'bg-on-surface/20'"
           >
             <span
               class="block size-4 rounded-full bg-white transition-transform"
@@ -110,20 +110,22 @@ const onVocalInput = (event: Event): void => {
           </span>
         </button>
 
-        <div class="mt-2 border-t border-cover/10 pt-2">
+        <div class="mt-2 border-t border-on-surface/10 pt-2">
           <div class="flex items-center justify-between px-1">
             <span class="text-sm">{{ t("settings.karaokeEnabled.label") }}</span>
             <button
               type="button"
               class="rounded-full px-3 py-1 text-xs"
-              :class="karaokeEnabled ? 'bg-primary text-white' : 'bg-cover/15 text-cover/70'"
+              :class="
+                karaokeEnabled ? 'bg-primary text-white' : 'bg-on-surface/15 text-on-surface/70'
+              "
               @click="toggle()"
             >
               {{ karaokeEnabled ? "ON" : "OFF" }}
             </button>
           </div>
           <div v-if="karaokeEnabled" class="mt-2 flex items-center gap-2 px-1">
-            <IconLucideMic2 class="size-4 shrink-0 text-cover/55" />
+            <IconLucideMic2 class="size-4 shrink-0 text-on-surface/55" />
             <input
               type="range"
               min="0"
