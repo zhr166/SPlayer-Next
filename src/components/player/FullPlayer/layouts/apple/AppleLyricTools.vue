@@ -223,14 +223,14 @@ const onPillCancel = (event: PointerEvent): void => {
     </div>
 
     <Transition
-      enter-active-class="transition duration-200 ease-out"
-      enter-from-class="opacity-0 translate-y-1 scale-95"
-      leave-active-class="transition duration-150 ease-in"
-      leave-to-class="opacity-0 translate-y-1 scale-95"
+      enter-active-class="transition-[opacity,transform,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1.2,0.36,1)]"
+      enter-from-class="origin-top-right scale-88 translate-y-2 opacity-0 backdrop-blur-none"
+      leave-active-class="transition-[opacity,transform,backdrop-filter] duration-180 ease-in"
+      leave-to-class="origin-top-right scale-94 -translate-y-1 opacity-0 backdrop-blur-none"
     >
       <div
         v-if="open"
-        class="absolute right-0 top-11 z-30 w-64 rounded-2xl border border-on-surface/15 bg-surface-panel/72 p-3 text-on-surface backdrop-saturate-150 shadow-2xl backdrop-blur-2xl"
+        class="absolute right-0 top-11 z-30 w-64 origin-top-right rounded-2xl border border-on-surface/15 bg-surface-panel/72 p-3 text-on-surface backdrop-saturate-150 shadow-2xl backdrop-blur-2xl will-change-transform"
       >
         <p class="px-1 pb-2 text-xs font-medium text-on-surface/55">
           {{ t("player.lyricTools") }}
