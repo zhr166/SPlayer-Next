@@ -225,8 +225,12 @@ const {
 </template>
 
 <style scoped>
-/* 底栏按钮去掉圆形底边 */
+/* 底栏按钮去掉圆形底边、背景色块与模糊层 */
 :deep(.s-button) {
   border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 </style>
