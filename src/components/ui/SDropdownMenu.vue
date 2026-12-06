@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useSettingsStore } from "@/stores/settings";
+
+const settings = useSettingsStore();
 import type { Component } from "vue";
 import { usePopupZIndex } from "@/composables/useZIndex";
 
@@ -71,6 +74,7 @@ const handleSelect = (item: DropdownMenuItem): void => {
 /** 内容区域样式 */
 const contentClass = computed(() =>
   [
+    settings.appearance.uiStyle === "liquidGlass" ? "lg-glass-popup" : "",
     "min-w-32 rounded-lg shadow-lg p-1 text-sm data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out",
     props.cover
       ? "bg-black/55 backdrop-blur-xl backdrop-saturate-160 border border-solid border-white/10"

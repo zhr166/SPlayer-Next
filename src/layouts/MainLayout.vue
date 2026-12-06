@@ -163,12 +163,19 @@ const playerBarInnerClass = computed(() => {
   <div
     class="player-shell h-screen flex overflow-hidden bg-app text-on-surface transition-[transform,opacity] duration-360 ease-[cubic-bezier(0.25,1,0.35,1)] origin-center"
     :style="playerTransitionActive ? { transition: 'none' } : undefined"
-    :class="isPlayerExpanded && fullPlayerReady ? 'scale-95 opacity-0 pointer-events-none' : ''"
+    :class="[
+      isPlayerExpanded && fullPlayerReady ? 'scale-95 opacity-0 pointer-events-none' : '',
+      settings.appearance.uiStyle === 'liquidGlass' ? 'lg-shell' : '',
+    ]"
   >
     <!-- 侧边栏 -->
     <aside
       class="shrink-0 bg-surface-panel overflow-y-auto z-10 transition-[width,margin] duration-300"
-      :class="[sidebarCollapsed ? 'w-16' : 'w-60', sidebarClass]"
+      :class="[
+        sidebarCollapsed ? 'w-16' : 'w-60',
+        sidebarClass,
+        settings.appearance.uiStyle === 'liquidGlass' ? 'lg-sidebar' : '',
+      ]"
     >
       <SideBar />
     </aside>
@@ -176,12 +183,19 @@ const playerBarInnerClass = computed(() => {
     <!-- 右侧主区域 -->
     <div class="flex-1 flex flex-col min-w-0 min-h-0" :class="mainMarginClass">
       <!-- 顶部导航 -->
-      <header class="h-16 shrink-0 flex items-center px-3">
+      <header
+        class="h-16 shrink-0 flex items-center px-3"
+        :class="settings.appearance.uiStyle === 'liquidGlass' ? 'lg-header' : ''"
+      >
         <NavHeader />
       </header>
 
       <!-- 主内容区 -->
-      <main ref="mainContainerRef" class="flex-1 overflow-y-auto overflow-x-hidden">
+      <main
+        ref="mainContainerRef"
+        class="flex-1 overflow-y-auto overflow-x-hidden"
+        :class="settings.appearance.uiStyle === 'liquidGlass' ? 'lg-main' : ''"
+      >
         <RouterView v-slot="{ Component }">
           <Transition
             :name="routeTransitionName"

@@ -32,3 +32,43 @@
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
+
+[data-ui-style="liquidGlass"] .lg-nav-header {
+  background: color-mix(in srgb, var(--color-surface-panel, #1b1b1f) 34%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, white 14%, transparent);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+
+[data-ui-style="liquidGlass"] .lg-nav-header .s-button {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+[data-ui-style="liquidGlass"] .lg-shell {
+  background:
+    radial-gradient(120% 120% at 10% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
+    color-mix(in srgb, var(--color-surface, #121214) 70%, transparent);
+}
+
+[data-ui-style="liquidGlass"] .lg-sidebar,
+[data-ui-style="liquidGlass"] .lg-header {
+  background: color-mix(in srgb, var(--color-surface-panel, #1b1b1f) 42%, transparent);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+
+[data-ui-style="liquidGlass"] .lg-main {
+  background: transparent;
+}
+
+[data-ui-style="liquidGlass"] .lg-glass-popup,
+[data-ui-style="liquidGlass"] .bg-surface-bright {
+  background: color-mix(in srgb, var(--color-surface-bright, #232327) 48%, transparent) !important;
+  border: 1px solid color-mix(in srgb, white 18%, transparent);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}

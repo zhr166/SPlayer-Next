@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useSettingsStore } from "@/stores/settings";
+
+const settings = useSettingsStore();
 import type { StyleValue } from "vue";
 import { usePopupZIndex } from "@/composables/useZIndex";
 
@@ -78,6 +81,7 @@ const handleChange = (val: string) => {
         :collision-padding="12"
         :style="{ zIndex }"
         class="max-h-60 w-[var(--reka-select-trigger-width)] overflow-hidden rounded-xl bg-surface-bright shadow-lg data-[state=open]:animate-select-in data-[state=closed]:animate-select-out"
+        :class="settings.appearance.uiStyle === 'liquidGlass' ? 'lg-glass-popup' : ''"
       >
         <SelectViewport class="p-1">
           <SelectItem

@@ -2,6 +2,7 @@
 import { useSettingsDialog } from "@/settings/useSettingsDialog";
 import { useWindowControls } from "@/composables/useWindowControls";
 import { useThemeStore } from "@/stores/theme";
+import { useSettingsStore } from "@/stores/settings";
 import { useUpdateStore } from "@/stores/update";
 import type { DropdownMenuItem } from "@/components/ui/SDropdownMenu.vue";
 import IconSun from "~icons/lucide/sun";
@@ -16,6 +17,8 @@ const router = useRouter();
 const { t } = useI18n();
 const { show: showSettings } = useSettingsDialog();
 const theme = useThemeStore();
+const settings = useSettingsStore();
+const isLiquidGlass = computed(() => settings.appearance.uiStyle === "liquidGlass");
 const update = useUpdateStore();
 const { isBorderless } = useWindowControls();
 
@@ -50,7 +53,10 @@ const onMenuSelect = (key: string): void => {
 </script>
 
 <template>
-  <div class="flex items-center justify-between flex-1 h-full min-w-0 app-drag-region">
+  <div
+    class="flex items-center justify-between flex-1 h-full min-w-0 app-drag-region"
+    :class="isLiquidGlass && 'lg-nav-header'"
+  >
     <!-- 左侧 -->
     <div class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
       <SButton
