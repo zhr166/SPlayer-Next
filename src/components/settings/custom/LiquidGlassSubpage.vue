@@ -315,6 +315,22 @@ onBeforeUnmount(() => {
 
         <LiquidGlassSlider v-model="opacityVal" compact :show-hint="false" />
 
+        <!-- 无级透明度调节 -->
+        <div class="flex items-center gap-3 px-1">
+          <span class="w-9 shrink-0 text-right text-xs tabular-nums text-on-surface-variant/75">
+            {{ percent }}%
+          </span>
+          <SSlider
+            class="min-w-0 flex-1"
+            :model-value="percent"
+            :min="0"
+            :max="100"
+            :step="1"
+            @update:model-value="opacityVal = $event / 100"
+          />
+          <span class="w-9 shrink-0 text-xs tabular-nums text-on-surface-variant/60">100%</span>
+        </div>
+
         <p class="m-0 px-1 text-xs leading-relaxed text-on-surface-variant/75">
           {{ t("settings.liquidGlassOpacity.hint") }}（{{ percent }}% · {{ modeLabel }}）
         </p>
