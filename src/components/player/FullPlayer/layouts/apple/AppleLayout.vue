@@ -221,8 +221,8 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <!-- 底部功能栏：隔空投送 / 评论 / 歌词 / 播放列表 -->
-    <div class="absolute bottom-4 inset-x-0 h-16 z-10 px-9">
-      <AppleBarIcons mode="landscape" />
+    <div class="pointer-events-none absolute inset-x-0 bottom-4 z-10 h-16 px-9">
+      <AppleBarIcons class="pointer-events-auto" mode="landscape" />
     </div>
   </template>
 </template>
