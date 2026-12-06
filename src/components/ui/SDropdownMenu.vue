@@ -42,12 +42,15 @@ const props = withDefaults(
     sideOffset?: number;
     /** 封面主题模式 */
     cover?: boolean;
+    /** 是否使用 Liquid Glass vendor 菜单 */
+    glass?: boolean;
   }>(),
   {
     side: "bottom",
     align: "end",
     sideOffset: 4,
     cover: false,
+    glass: true,
   },
 );
 
@@ -56,7 +59,9 @@ const emit = defineEmits<{
 }>();
 
 const settings = useSettingsStore();
-const isLiquidGlass = computed(() => settings.appearance.uiStyle === "liquidGlass");
+const isLiquidGlass = computed(
+  () => props.glass !== false && settings.appearance.uiStyle === "liquidGlass",
+);
 const { zIndex, onOpenChange } = usePopupZIndex();
 
 /** 显示的项 */

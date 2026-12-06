@@ -293,9 +293,13 @@ onBeforeUnmount(() => {
   transform: translateY(14px);
 }
 
-/* AM 布局按钮去掉圆形/圆角底边 */
+/* AM 布局按钮去掉圆角、背景色块与模糊合成层 */
 :deep(.s-button) {
   border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 </style>
 
