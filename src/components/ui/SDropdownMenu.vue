@@ -397,7 +397,16 @@ const menuItemClass = computed(() =>
               alt=""
             />
             <component :is="item.icon" v-else-if="item.icon" class="size-3.5 opacity-60 shrink-0" />
-            <span>{{ item.label }}</span>
+            <span class="flex min-w-0 flex-1 flex-col">
+              <span class="truncate">{{ item.label }}</span>
+              <span
+                v-if="item.description"
+                class="truncate text-xs leading-snug"
+                :class="cover ? 'text-white/70' : 'text-on-surface-variant/80'"
+              >
+                {{ item.description }}
+              </span>
+            </span>
           </DropdownMenuItem>
         </template>
       </DropdownMenuContent>

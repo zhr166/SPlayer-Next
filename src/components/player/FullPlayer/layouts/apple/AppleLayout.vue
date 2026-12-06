@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
               :class="[
                 portraitImmersive
                   ? 'rounded-none'
-                  : 'rounded-2xl shadow-[0_0_20px_10px_rgba(0,0,0,0.1)]',
+                  : 'rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.35)]',
                 isPlaying ? 'scale-100' : 'scale-90',
               ]"
               @motion-ready="portraitMotionReady = $event"
@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
             :class="[
               landscapeImmersive
                 ? 'rounded-none'
-                : 'rounded-xl shadow-[0_0_20px_10px_rgba(0,0,0,0.1)]',
+                : 'rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.35)]',
               !landscapeImmersive && !isPlaying ? 'scale-90' : 'scale-100',
             ]"
             @motion-ready="landscapeMotionReady = $event"
