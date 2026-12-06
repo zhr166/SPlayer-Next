@@ -342,14 +342,6 @@ onBeforeUnmount(() => {
   transform: translateX(var(--apple-solo-shift));
 }
 
-.landscape-cover-stage[data-paused="true"] {
-  transform: translateX(0) scale(0.91);
-}
-
-.landscape-cover-stage[data-solo="true"][data-paused="true"] {
-  transform: translateX(var(--apple-solo-shift)) scale(0.91);
-}
-
 .landscape-cover-stage[data-immersive="true"] {
   top: 0;
   left: 0;
