@@ -54,8 +54,6 @@
     "streaming": {
       "title": "流媒体服务器",
       "subtitle": "SPlayer-Next 支持连接 Subsonic 兼容服务和 Jellyfin / Emby，让你的家庭音乐服务器与播放器无缝集成",
-      "moreBlur": "更模糊",
-      "moreClear": "更透明",
       "hint": "完成引导后，前往「设置 → 媒体源配置 → 流媒体管理」即可添加服务器并测试连接",
       "servers": {
         "subsonic": "Subsonic 兼容",
@@ -3026,6 +3024,8 @@
       "liquidGlass": "Liquid Glass"
     },
     "liquidGlassOpacity": {
+      "moreBlur": "更模糊",
+      "moreClear": "更透明",
       "label": "液态玻璃透明度",
       "description": "在透明折射与色调对比之间调节液态玻璃显示效果（默认 50%）",
       "clearLabel": "透明",
