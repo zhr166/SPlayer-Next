@@ -94,10 +94,19 @@ const schedulePillGlassSync = (): void => {
   pillGlassTimer = setTimeout(syncPillGlass, 280);
 };
 
-watch([pillRef, karaokeEnabled, () => settings.appearance.uiStyle], schedulePillGlassSync, {
-  immediate: true,
-  flush: "post",
-});
+watch(
+  [
+    pillRef,
+    karaokeEnabled,
+    () => settings.appearance.uiStyle,
+    () => settings.appearance.liquidGlassPerformance,
+  ],
+  schedulePillGlassSync,
+  {
+    immediate: true,
+    flush: "post",
+  },
+);
 
 onBeforeUnmount(() => {
   clearTimeout(pillGlassTimer);

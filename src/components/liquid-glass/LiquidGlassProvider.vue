@@ -53,7 +53,11 @@ const syncRuntimeState = (): void => {
   }
   root.dataset.uiStyle = "liquidGlass";
   root.dataset.lgFollowTheme = followTheme.value ? "true" : "false";
-  root.dataset.lgPerf = settings.appearance.liquidGlassPerformance ? "true" : "";
+  if (settings.appearance.liquidGlassPerformance) {
+    root.dataset.lgPerf = "true";
+  } else {
+    delete root.dataset.lgPerf;
+  }
   const glassTheme = isDark.value ? "dark" : "light";
   const accent = resolvedAccent.value;
   if (!libraryInitialized) {

@@ -46,7 +46,12 @@ export const useLiquidGlassEl = (
   };
 
   watch(
-    [targetRef, () => settings.appearance.uiStyle, () => toValue(options.force)],
+    [
+      targetRef,
+      () => settings.appearance.uiStyle,
+      () => settings.appearance.liquidGlassPerformance,
+      () => toValue(options.force),
+    ],
     ([_nextEl, _style, _forced], [prevEl]) => {
       if (prevEl && prevEl !== targetRef.value) {
         clearFilter(prevEl);
