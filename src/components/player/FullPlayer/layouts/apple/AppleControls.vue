@@ -46,7 +46,7 @@ const artists = computed(() => getValidArtists(displayTrack.value?.artists));
 
 /** 曲名与歌手跑马灯的统一启动时间戳，切歌后等字体与布局稳定再同时开始 */
 const marqueeStartAt = ref(0);
-const MARQUEE_START_DELAY_MS = 0;
+const MARQUEE_START_DELAY_MS = 1000;
 const APPLE_MARQUEE_PAUSE_MS = 5500;
 
 watch(
