@@ -17,10 +17,10 @@ const { immersive } = useFullPlayer();
 
 <template>
   <Transition
-    enter-active-class="transition-opacity duration-250 ease-[cubic-bezier(0.4,0,0.2,1)]"
-    enter-from-class="opacity-0"
-    leave-active-class="transition-opacity duration-250 ease-[cubic-bezier(0.4,0,0.2,1)]"
-    leave-to-class="opacity-0"
+    enter-active-class="transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+    enter-from-class="opacity-0 translate-y-3 scale-[0.99]"
+    leave-active-class="transition-[opacity,transform] duration-200 ease-in"
+    leave-to-class="opacity-0 translate-y-2"
   >
     <div
       v-if="status.fullCommentsOpen"
