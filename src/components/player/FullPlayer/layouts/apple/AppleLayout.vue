@@ -107,9 +107,7 @@ onBeforeUnmount(() => {
             <PlayerCover
               class="size-full [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
               :class="[
-                portraitImmersive
-                  ? 'rounded-none'
-                  : 'rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.35)]',
+                portraitImmersive ? 'rounded-none' : 'rounded-2xl',
                 isPlaying ? 'scale-100' : 'scale-90',
               ]"
               @motion-ready="portraitMotionReady = $event"
@@ -164,9 +162,7 @@ onBeforeUnmount(() => {
           <PlayerCover
             class="size-full [&_img]:!object-cover [&_video]:!object-cover [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
             :class="[
-              landscapeImmersive
-                ? 'rounded-none'
-                : 'rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.35)]',
+              landscapeImmersive ? 'rounded-none' : 'rounded-xl',
               !landscapeImmersive && !isPlaying ? 'scale-90' : 'scale-100',
             ]"
             @motion-ready="landscapeMotionReady = $event"
@@ -327,7 +323,6 @@ onBeforeUnmount(() => {
   width: var(--apple-col-w);
   height: var(--apple-col-w);
   border-radius: 12px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
   z-index: 10;
   transition:
     top 620ms cubic-bezier(0.22, 1, 0.36, 1),
