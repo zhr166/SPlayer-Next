@@ -105,8 +105,13 @@ onBeforeUnmount(() => {
             :data-immersive="portraitImmersive ? 'true' : 'false'"
           >
             <PlayerCover
-              class="size-full overflow-hidden rounded-[inherit] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
-              :class="isPlaying ? 'scale-100' : 'scale-90'"
+              class="size-full [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
+              :class="[
+                portraitImmersive
+                  ? 'rounded-none'
+                  : 'rounded-2xl shadow-[0_0_20px_10px_rgba(0,0,0,0.1)]',
+                isPlaying ? 'scale-100' : 'scale-90',
+              ]"
               @motion-ready="portraitMotionReady = $event"
             />
             <div
@@ -157,8 +162,13 @@ onBeforeUnmount(() => {
           :data-immersive="landscapeImmersive ? 'true' : 'false'"
         >
           <PlayerCover
-            class="size-full [&_img]:!object-cover [&_video]:!object-cover"
-            :class="!landscapeImmersive && !isPlaying ? 'scale-95' : 'scale-100'"
+            class="size-full [&_img]:!object-cover [&_video]:!object-cover [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
+            :class="[
+              landscapeImmersive
+                ? 'rounded-none'
+                : 'rounded-xl shadow-[0_0_20px_10px_rgba(0,0,0,0.1)]',
+              !landscapeImmersive && !isPlaying ? 'scale-90' : 'scale-100',
+            ]"
             @motion-ready="landscapeMotionReady = $event"
           />
           <div
@@ -244,9 +254,6 @@ onBeforeUnmount(() => {
   position: relative;
   width: min(86vw, 46vh);
   aspect-ratio: 1;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
   transition:
     width 520ms cubic-bezier(0.22, 1, 0.36, 1),
     height 520ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -259,7 +266,6 @@ onBeforeUnmount(() => {
   flex: 1;
   aspect-ratio: auto;
   border-radius: 0;
-  box-shadow: none;
   mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
 }
 
