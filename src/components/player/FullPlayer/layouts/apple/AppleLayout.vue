@@ -38,6 +38,14 @@ const infoCentered = computed(() => !status.fullQueueOpen && centeredWithoutQueu
 
 const lyricVisible = computed(() => showLyric.value && hasLyric.value && !status.fullQueueOpen);
 
+/** 竖屏沉浸封面：always 或 dynamic 且存在动态封面时生效 */
+const portraitImmersive = computed(
+  () =>
+    settings.player.portraitImmersiveCover !== "off" &&
+    (settings.player.portraitImmersiveCover === "always" ||
+      settings.player.motionCoverSource !== "off"),
+);
+
 /** 横屏沉浸封面：always 或 dynamic 且存在动态封面时生效 */
 const landscapeImmersive = computed(
   () =>
@@ -82,9 +90,14 @@ onBeforeUnmount(() => {
         <div
           v-else
           ref="portraitCoverRef"
-          class="aspect-square w-[min(86vw,46vh)] touch-pan-y rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+          class="portrait-cover-stage touch-pan-y"
+          :data-immersive="portraitImmersive ? 'true' : 'false'"
         >
-          <PlayerCover class="size-full overflow-hidden rounded-2xl" />
+          <PlayerCover class="size-full overflow-hidden rounded-[inherit]" />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35 transition-opacity duration-500"
+            :class="portraitImmersive ? 'opacity-100' : 'opacity-0'"
+          />
         </div>
       </div>
       <div class="shrink-0 pt-3">
@@ -195,6 +208,29 @@ onBeforeUnmount(() => {
 .landscape-immersive-bg :deep(img) {
   transform: scale(1.08);
   filter: saturate(1.15) brightness(0.72) blur(2px);
+}
+
+.portrait-cover-stage {
+  position: relative;
+  width: min(86vw, 46vh);
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  transition:
+    width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms ease;
+}
+
+.portrait-cover-stage[data-immersive="true"] {
+  width: 100%;
+  flex: 1;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+  mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
 }
 </style>
 
