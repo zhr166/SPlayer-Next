@@ -2,6 +2,7 @@
 import { useStatusStore } from "@/stores/status";
 import { useMediaStore } from "@/stores/media";
 import { useSettingsStore } from "@/stores/settings";
+import { usePortraitMode } from "@/composables/usePortraitMode";
 import PlayerComments from "../../shared/PlayerComments.vue";
 import AppleBarIcons from "./AppleBarIcons.vue";
 import AppleLyricTools from "./AppleLyricTools.vue";
@@ -10,6 +11,7 @@ import "./amllMediaButton.css";
 const status = useStatusStore();
 const media = useMediaStore();
 const settings = useSettingsStore();
+const { isPortrait } = usePortraitMode();
 const { showLyric, isPlaying } = storeToRefs(status);
 
 const hasLyric = computed(() => media.parsedLyric.length > 0 || media.lyricLoading);
@@ -55,84 +57,115 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <PlayerTopBar />
-  <!-- 收起把手：与主分支一致，窗口顶部居中 -->
-  <div class="app-no-drag absolute top-4 left-1/2 -translate-x-1/2 z-20">
-    <AppleThumb />
-  </div>
-  <div class="landscape-root absolute top-14 inset-x-0 bottom-16">
-    <!-- 左侧可变形封面舞台：方形卡片 ↔ 左上角羽化沉浸封面 -->
-    <div
-      class="landscape-cover-stage pointer-events-none"
-      :data-immersive="landscapeImmersive ? 'true' : 'false'"
-      :data-solo="!landscapeImmersive && infoCentered ? 'true' : 'false'"
-      :data-paused="!landscapeImmersive && !isPlaying ? 'true' : 'false'"
-      :class="status.fullCommentsOpen ? 'opacity-0' : 'opacity-100'"
-    >
-      <div
-        class="landscape-cover-mask relative size-full overflow-hidden rounded-[inherit]"
-        :class="{ 'landscape-cover-mask--active': landscapeImmersive }"
-        :data-immersive="landscapeImmersive ? 'true' : 'false'"
-      >
+  <template v-if="isPortrait">
+    <PlayerTopBar />
+    <div class="absolute inset-0 flex flex-col px-5 pb-28 pt-16">
+      <div class="relative flex min-h-0 flex-1 items-center justify-center">
+        <div v-if="lyricVisible" class="size-full">
+          <PlayerLyric :visible="lyricVisible" />
+          <LyricActions />
+        </div>
         <PlayerCover
-          class="size-full [&_img]:!object-cover [&_video]:!object-cover"
-          :class="!landscapeImmersive && !isPlaying ? 'scale-95' : 'scale-100'"
-        />
-        <div
-          class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent via-45% to-black/50 transition-opacity duration-600"
-          :class="landscapeImmersive ? 'opacity-100' : 'opacity-0'"
+          v-else
+          class="aspect-square w-[min(86vw,46vh)] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
         />
       </div>
+      <div class="shrink-0 pt-3">
+        <AppleControls />
+      </div>
     </div>
-
-    <!-- 左侧播控栏：沉浸态下移到底缘 -->
     <div
-      class="landscape-controls-stage"
-      :data-immersive="landscapeImmersive ? 'true' : 'false'"
-      :data-solo="!landscapeImmersive && infoCentered ? 'true' : 'false'"
-      :class="status.fullCommentsOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'"
+      v-if="status.fullQueueOpen"
+      class="absolute inset-0 z-30 flex flex-col bg-black/40 px-3 pb-24 pt-14 backdrop-blur-xl"
     >
-      <AppleControls />
+      <div class="min-h-0 flex-1">
+        <QueuePanel compact @close="status.fullQueueOpen = false" />
+      </div>
     </div>
-    <!-- 右上歌词工具 -->
-    <div class="absolute top-0 right-3.5 z-30">
-      <AppleLyricTools />
+    <div class="absolute inset-x-0 bottom-0 z-20 flex h-24 items-start px-6 pt-2">
+      <AppleBarIcons mode="portrait" />
     </div>
-    <!-- 右侧歌词 -->
-    <div
-      class="group absolute inset-y-0 right-0 w-[55%] pr-20 flex flex-col transition-opacity duration-500 ease-[cubic-bezier(0.5,0,0.5,1)]"
-      :class="[
-        lyricVisible && commentsMode !== 'full' ? 'opacity-100' : 'opacity-0 pointer-events-none',
-        lyricTransitioning && '[will-change:opacity]',
-      ]"
-    >
-      <PlayerLyric :visible="lyricVisible" />
-      <LyricActions />
+  </template>
+  <template v-else>
+    <PlayerTopBar />
+    <!-- 收起把手：与主分支一致，窗口顶部居中 -->
+    <div class="app-no-drag absolute top-4 left-1/2 -translate-x-1/2 z-20">
+      <AppleThumb />
     </div>
-    <!-- 全屏内嵌评论：AM 布局与经典模式一致 -->
-    <PlayerComments :mode="commentsMode === 'full' ? 'full' : 'half'" width="45%" />
-    <!-- 播放队列 -->
-    <div
-      class="absolute inset-y-0 right-0 w-[55%] pl-4 py-6 flex items-center"
-      :class="status.fullQueueOpen ? '' : 'pointer-events-none'"
-    >
-      <!-- 封面需移开时延后淡入 -->
-      <Transition
-        :enter-active-class="`transition-opacity duration-500 ${centeredWithoutQueue ? 'delay-250' : ''}`"
-        enter-from-class="opacity-0"
-        leave-active-class="transition-opacity duration-500"
-        leave-to-class="opacity-0"
+    <div class="landscape-root absolute top-14 inset-x-0 bottom-16">
+      <!-- 左侧可变形封面舞台：方形卡片 ↔ 左上角羽化沉浸封面 -->
+      <div
+        class="landscape-cover-stage pointer-events-none"
+        :data-immersive="landscapeImmersive ? 'true' : 'false'"
+        :data-solo="!landscapeImmersive && infoCentered ? 'true' : 'false'"
+        :data-paused="!landscapeImmersive && !isPlaying ? 'true' : 'false'"
+        :class="status.fullCommentsOpen ? 'opacity-0' : 'opacity-100'"
       >
-        <div v-if="status.fullQueueOpen" class="w-full h-full">
-          <QueuePanel @close="status.fullQueueOpen = false" />
+        <div
+          class="landscape-cover-mask relative size-full overflow-hidden rounded-[inherit]"
+          :class="{ 'landscape-cover-mask--active': landscapeImmersive }"
+          :data-immersive="landscapeImmersive ? 'true' : 'false'"
+        >
+          <PlayerCover
+            class="size-full [&_img]:!object-cover [&_video]:!object-cover"
+            :class="!landscapeImmersive && !isPlaying ? 'scale-95' : 'scale-100'"
+          />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent via-45% to-black/50 transition-opacity duration-600"
+            :class="landscapeImmersive ? 'opacity-100' : 'opacity-0'"
+          />
         </div>
-      </Transition>
+      </div>
+
+      <!-- 左侧播控栏：沉浸态下移到底缘 -->
+      <div
+        class="landscape-controls-stage"
+        :data-immersive="landscapeImmersive ? 'true' : 'false'"
+        :data-solo="!landscapeImmersive && infoCentered ? 'true' : 'false'"
+        :class="status.fullCommentsOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'"
+      >
+        <AppleControls />
+      </div>
+      <!-- 右上歌词工具 -->
+      <div class="absolute top-0 right-3.5 z-30">
+        <AppleLyricTools />
+      </div>
+      <!-- 右侧歌词 -->
+      <div
+        class="group absolute inset-y-0 right-0 w-[55%] pr-20 flex flex-col transition-opacity duration-500 ease-[cubic-bezier(0.5,0,0.5,1)]"
+        :class="[
+          lyricVisible && commentsMode !== 'full' ? 'opacity-100' : 'opacity-0 pointer-events-none',
+          lyricTransitioning && '[will-change:opacity]',
+        ]"
+      >
+        <PlayerLyric :visible="lyricVisible" />
+        <LyricActions />
+      </div>
+      <!-- 全屏内嵌评论：AM 布局与经典模式一致 -->
+      <PlayerComments :mode="commentsMode === 'full' ? 'full' : 'half'" width="45%" />
+      <!-- 播放队列 -->
+      <div
+        class="absolute inset-y-0 right-0 w-[55%] pl-4 py-6 flex items-center"
+        :class="status.fullQueueOpen ? '' : 'pointer-events-none'"
+      >
+        <!-- 封面需移开时延后淡入 -->
+        <Transition
+          :enter-active-class="`transition-opacity duration-500 ${centeredWithoutQueue ? 'delay-250' : ''}`"
+          enter-from-class="opacity-0"
+          leave-active-class="transition-opacity duration-500"
+          leave-to-class="opacity-0"
+        >
+          <div v-if="status.fullQueueOpen" class="w-full h-full">
+            <QueuePanel @close="status.fullQueueOpen = false" />
+          </div>
+        </Transition>
+      </div>
     </div>
-  </div>
-  <!-- 底部功能栏：隔空投送 / 评论 / 歌词 / 播放列表 -->
-  <div class="absolute bottom-4 inset-x-0 h-16 z-10 px-9">
-    <AppleBarIcons mode="landscape" />
-  </div>
+    <!-- 底部功能栏：隔空投送 / 评论 / 歌词 / 播放列表 -->
+    <div class="absolute bottom-4 inset-x-0 h-16 z-10 px-9">
+      <AppleBarIcons mode="landscape" />
+    </div>
+  </template>
 </template>
 
 <style scoped>
