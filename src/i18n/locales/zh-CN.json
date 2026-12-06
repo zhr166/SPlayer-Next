@@ -490,6 +490,7 @@
   "player": {
     "prev": "上一首",
     "next": "下一首",
+    "lyricTranslationToggle": "歌词翻译与音译",
     "karaoke": "可调整人声",
     "karaokeHint": "上下拖动调节原唱音量",
     "karaokeOn": "人声调节已开启",

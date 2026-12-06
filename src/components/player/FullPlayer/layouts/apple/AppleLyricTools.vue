@@ -2,6 +2,7 @@
 import { useSettingsStore } from "@/stores/settings";
 import { useLiquidGlassEl } from "@/composables/useLiquidGlassEl";
 import { applyExactGlass, clearExactGlass } from "@/composables/useLiquidGlassWidget";
+import IconSpAmTranslate from "~icons/sp/am-translate";
 import { useKaraokeVocal } from "@/composables/useKaraokeVocal";
 
 const { t } = useI18n();
@@ -41,6 +42,7 @@ const toggleRomanization = (): void => {
 
 /** K 歌胶囊：按压拖动调节，轻点切换 */
 const pillRef = ref<HTMLElement | null>(null);
+const translationButtonRef = ref<HTMLElement | null>(null);
 let pillPressing = false;
 let wasEnabledOnDown = false;
 let pillStartY = 0;
@@ -98,6 +100,12 @@ const PILL_GLASS_OPTS = {
 } as const;
 
 let pillGlassTimer: ReturnType<typeof setTimeout> | undefined;
+let translationGlassTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** 当前是否有翻译/音译开启 */
+const subLyricActive = computed(
+  () => settings.lyric.showTranslation || settings.lyric.showRomanization,
+);
 
 /** 按开启态同步 K 歌按钮/胶囊的精确折射 */
 const syncPillGlass = (): void => {
@@ -116,6 +124,32 @@ const schedulePillGlassSync = (): void => {
   pillGlassTimer = setTimeout(syncPillGlass, 280);
 };
 
+/** 同步翻译按钮的精确折射 */
+const syncTranslationGlass = (): void => {
+  const el = translationButtonRef.value;
+  if (!el) return;
+  if (settings.appearance.uiStyle !== "liquidGlass") {
+    clearExactGlass(el);
+    return;
+  }
+  applyExactGlass(
+    el,
+    subLyricActive.value ? "amTranslateActive" : "amTranslateBtn",
+    PILL_GLASS_OPTS,
+  );
+};
+
+const scheduleTranslationGlassSync = (): void => {
+  clearTimeout(translationGlassTimer);
+  translationGlassTimer = setTimeout(syncTranslationGlass, 120);
+};
+
+watch(
+  [translationButtonRef, subLyricActive, () => settings.appearance.uiStyle],
+  scheduleTranslationGlassSync,
+  { immediate: true, flush: "post" },
+);
+
 watch([pillRef, karaokeEnabled, () => settings.appearance.uiStyle], schedulePillGlassSync, {
   immediate: true,
   flush: "post",
@@ -123,7 +157,9 @@ watch([pillRef, karaokeEnabled, () => settings.appearance.uiStyle], schedulePill
 
 onBeforeUnmount(() => {
   clearTimeout(pillGlassTimer);
+  clearTimeout(translationGlassTimer);
   clearExactGlass(pillRef.value);
+  clearExactGlass(translationButtonRef.value);
 });
 
 const onPillCancel = (event: PointerEvent): void => {
@@ -165,20 +201,26 @@ const onPillCancel = (event: PointerEvent): void => {
       />
     </div>
 
-    <SButton
-      type="cover"
-      variant="secondary"
-      circle
-      :size="38"
-      class="shadow-lg backdrop-blur-xl"
-      :class="open || karaokeEnabled ? 'text-primary' : 'text-cover/80'"
-      :title="t('player.lyricTools')"
-      :aria-label="t('player.lyricTools')"
-      :aria-expanded="open"
-      @click="open = !open"
-    >
-      <template #icon><IconLucideWandSparkles /></template>
-    </SButton>
+    <div ref="translationButtonRef" class="rounded-full">
+      <SButton
+        type="cover"
+        variant="secondary"
+        circle
+        :size="38"
+        :class="[
+          open || subLyricActive ? 'text-primary' : 'text-cover/80',
+          settings.appearance.uiStyle === 'liquidGlass'
+            ? 'bg-transparent! shadow-none'
+            : 'shadow-lg backdrop-blur-xl',
+        ]"
+        :title="t('player.lyricTranslationToggle')"
+        :aria-label="t('player.lyricTranslationToggle')"
+        :aria-expanded="open"
+        @click="open = !open"
+      >
+        <template #icon><IconSpAmTranslate /></template>
+      </SButton>
+    </div>
 
     <Transition
       enter-active-class="transition duration-200 ease-out"
