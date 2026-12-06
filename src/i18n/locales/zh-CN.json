@@ -1572,7 +1572,8 @@
       "preloadCacheTitle": "开启预载所需的缓存？",
       "preloadCacheContent": "歌曲预载需要缓存下一首音频。继续将同时开启歌曲缓存和流媒体缓存，可能增加网络流量和磁盘占用",
       "disableSongCacheTitle": "关闭歌曲缓存？",
-      "disableSongCacheContent": "预载下一首歌曲与交叉过渡依赖歌曲缓存，关闭后会一并停用"
+      "disableSongCacheContent": "预载下一首歌曲与交叉过渡依赖歌曲缓存，关闭后会一并停用",
+      "liquidGlassHighResourceContent": "Liquid Glass 为高占用光学渲染功能，可能明显增加 GPU、CPU 与内存占用。确定开启吗？"
     },
     "useAMSpring": {
       "label": "弹簧动画调试开关",
@@ -2980,6 +2981,19 @@
       "choose": "添加目录",
       "clear": "移除",
       "unset": "尚未添加目录"
+    },
+    "uiStyle": {
+      "label": "界面风格",
+      "description": "在原生 SPlayer-Next UI 与 Apple Liquid Glass 之间切换",
+      "native": "原生 SPlayer-Next",
+      "liquidGlass": "Liquid Glass"
+    },
+    "liquidGlassOpacity": {
+      "label": "液态玻璃透明度",
+      "description": "调节透明折射与色调对比",
+      "clearLabel": "透明",
+      "defaultLabel": "默认",
+      "tintedLabel": "色调"
     }
   },
   "collection": {

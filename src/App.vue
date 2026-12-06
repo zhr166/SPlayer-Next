@@ -52,8 +52,10 @@ watchEffect(() => {
 </script>
 
 <template>
-  <AppBackground />
-  <RouterView />
-  <LyricTrackManagerDialog />
-  <MotionCoverManagerDialog />
+  <LiquidGlassProvider>
+    <AppBackground />
+    <RouterView />
+    <LyricTrackManagerDialog />
+    <MotionCoverManagerDialog />
+  </LiquidGlassProvider>
 </template>

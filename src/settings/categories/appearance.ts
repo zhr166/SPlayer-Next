@@ -14,6 +14,35 @@ const appearanceCategory: SettingCategory = {
       id: "theme",
       items: [
         {
+          key: "uiStyle",
+          type: "select",
+          binding: { store: "settings", path: "appearance.uiStyle" },
+          options: [
+            { value: "native", labelKey: "settings.uiStyle.native" },
+            { value: "liquidGlass", labelKey: "settings.uiStyle.liquidGlass" },
+          ],
+          defaultValue: "native",
+          confirm: {
+            when: (next) => next === "liquidGlass",
+            titleKey: "settings.confirm.highResourceTitle",
+            contentKey: "settings.confirm.liquidGlassHighResourceContent",
+            type: "warning",
+          },
+        },
+        {
+          key: "liquidGlassOpacity",
+          type: "select",
+          binding: { store: "settings", path: "appearance.liquidGlassOpacity" },
+          options: [
+            { value: 0.3, labelKey: "settings.liquidGlassOpacity.clearLabel" },
+            { value: 0.5, labelKey: "settings.liquidGlassOpacity.defaultLabel" },
+            { value: 0.7, labelKey: "settings.liquidGlassOpacity.tintedLabel" },
+            { value: 0.85, labelKey: "settings.liquidGlassOpacity.tintedLabel" },
+          ],
+          defaultValue: 0.5,
+          visible: () => useSettingsStore().appearance.uiStyle === "liquidGlass",
+        },
+        {
           key: "themeMode",
           type: "select",
           binding: { store: "theme", path: "mode" },

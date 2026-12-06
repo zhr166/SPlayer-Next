@@ -387,7 +387,17 @@ export interface PlayerSettings {
 }
 
 /** 外观设置 */
+export type UiStyle = "native" | "liquidGlass";
+
 export interface AppearanceSettings {
+  /** 界面风格 */
+  uiStyle: UiStyle;
+  /** Liquid Glass 透明度 */
+  liquidGlassOpacity: number;
+  /** Liquid Glass 是否跟随主题色 */
+  liquidGlassFollowThemeColor: boolean;
+  /** Liquid Glass 手动强调色 */
+  liquidGlassAccentColor: string;
   /** 布局模式 */
   layoutMode: LayoutMode;
   /** 路由切换动效 */

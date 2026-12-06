@@ -106,6 +106,10 @@ export const useSettingsStore = defineStore(
 
     /** 外观 */
     const appearance = reactive<AppearanceSettings>({
+      uiStyle: "native",
+      liquidGlassOpacity: 0.5,
+      liquidGlassFollowThemeColor: true,
+      liquidGlassAccentColor: "multicolor",
       layoutMode: "default",
       routeTransition: "fade",
       sidebarCollapsed: false,

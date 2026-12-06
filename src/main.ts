@@ -1,5 +1,7 @@
 import "virtual:uno.css";
 import "@/styles/global.css";
+import "@/styles/liquid-glass-bridge.css";
+import "@/styles/liquid-glass-visual.css";
 
 import piniaPersistedstate from "pinia-plugin-persistedstate";
 import App from "./App.vue";

@@ -1572,7 +1572,8 @@
       "preloadCacheTitle": "Enable the caches required for preloading?",
       "preloadCacheContent": "Preloading requires caching the next track's audio. Continuing will enable both song caching and streaming caching, which may increase network traffic and disk usage",
       "disableSongCacheTitle": "Disable Song Cache?",
-      "disableSongCacheContent": "Preloading and crossfade depend on the song cache and will be disabled as well"
+      "disableSongCacheContent": "Preloading and crossfade depend on the song cache and will be disabled as well",
+      "liquidGlassHighResourceContent": "Liquid Glass uses real-time optical effects and may noticeably increase GPU, CPU and memory usage. Enable it anyway?"
     },
     "useAMSpring": {
       "label": "Spring Animation Debug Switch",
@@ -2980,6 +2981,19 @@
       "choose": "Add Folder",
       "clear": "Remove",
       "unset": "No folder added"
+    },
+    "uiStyle": {
+      "label": "Interface Style",
+      "description": "Switch between native SPlayer-Next UI and Apple Liquid Glass",
+      "native": "Native SPlayer-Next",
+      "liquidGlass": "Liquid Glass"
+    },
+    "liquidGlassOpacity": {
+      "label": "Liquid Glass Tint",
+      "description": "Adjust Clear optics and Tinted contrast",
+      "clearLabel": "Clear",
+      "defaultLabel": "Default",
+      "tintedLabel": "Tinted"
     }
   },
   "collection": {
