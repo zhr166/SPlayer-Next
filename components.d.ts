@@ -211,6 +211,7 @@ declare module 'vue' {
     IconMaterialSymbolsInfoRounded: typeof import('~icons/material-symbols/info-rounded')['default']
     IconSpAmForward: typeof import('~icons/sp/am-forward')['default']
     IconSpAmAirdrop: typeof import('~icons/sp/am-airdrop')['default']
+    IconSpAmKaraoke: typeof import('~icons/sp/am-karaoke')['default']
     IconSpAmLyrics: typeof import('~icons/sp/am-lyrics')['default']
     IconSpAmLyricsActive: typeof import('~icons/sp/am-lyrics-active')['default']
     IconSpAmPause: typeof import('~icons/sp/am-pause')['default']

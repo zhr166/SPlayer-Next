@@ -14,6 +14,10 @@
   },
   "onboarding": {
     "next": "Next",
+    "karaoke": "Adjust vocals",
+    "karaokeHint": "Drag to adjust the original vocal level",
+    "karaokeOn": "Vocal adjustment on",
+    "karaokeOff": "Vocal adjustment off",
     "lyricTools": "Lyric Tools",
     "airdrop": "AirDrop",
     "back": "Back",

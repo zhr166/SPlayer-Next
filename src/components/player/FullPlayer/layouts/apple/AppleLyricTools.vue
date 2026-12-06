@@ -5,7 +5,7 @@ import { useKaraokeVocal } from "@/composables/useKaraokeVocal";
 
 const { t } = useI18n();
 const settings = useSettingsStore();
-const { enabled: karaokeEnabled, sliderValue, setSliderValue, toggle } = useKaraokeVocal();
+const { enabled: karaokeEnabled, sliderValue, setSliderValue, toggle, disable } = useKaraokeVocal();
 
 const open = ref(false);
 const rootRef = ref<HTMLElement | null>(null);
@@ -38,15 +38,89 @@ const toggleRomanization = (): void => {
   settings.lyric.showRomanization = !settings.lyric.showRomanization;
 };
 
-/** K 歌滑杆输入 */
-const onVocalInput = (event: Event): void => {
-  const value = Number((event.target as HTMLInputElement).value);
-  if (Number.isFinite(value)) setSliderValue(value);
+/** K 歌胶囊：按压拖动调节，轻点切换 */
+const pillRef = ref<HTMLElement | null>(null);
+let pillPressing = false;
+let wasEnabledOnDown = false;
+let pillStartY = 0;
+let pillDragged = false;
+
+/** 按指针垂直位置更新人声音量 */
+const updateFromPointer = (event: PointerEvent): void => {
+  const rect = pillRef.value?.getBoundingClientRect();
+  if (!rect || rect.height <= 0) return;
+  setSliderValue(1 - (event.clientY - rect.top) / rect.height);
+};
+
+/** 释放指针捕获 */
+const releasePillCapture = (event: PointerEvent): void => {
+  const target = event.currentTarget as HTMLElement | null;
+  if (target?.hasPointerCapture?.(event.pointerId)) target.releasePointerCapture(event.pointerId);
+};
+
+const onPillDown = (event: PointerEvent): void => {
+  if (event.button !== 0) return;
+  (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+  pillPressing = true;
+  wasEnabledOnDown = karaokeEnabled.value;
+  pillStartY = event.clientY;
+  pillDragged = false;
+};
+
+const onPillMove = (event: PointerEvent): void => {
+  if (!pillPressing || !wasEnabledOnDown) return;
+  if (!pillDragged && Math.abs(event.clientY - pillStartY) > 5) pillDragged = true;
+  if (pillDragged) updateFromPointer(event);
+};
+
+const onPillUp = (event: PointerEvent): void => {
+  if (!pillPressing) return;
+  pillPressing = false;
+  releasePillCapture(event);
+  if (!wasEnabledOnDown) toggle();
+  else if (!pillDragged) disable();
+  pillDragged = false;
+};
+
+const onPillCancel = (event: PointerEvent): void => {
+  pillPressing = false;
+  pillDragged = false;
+  releasePillCapture(event);
 };
 </script>
 
 <template>
   <div ref="rootRef" class="relative flex flex-col items-center gap-2">
+    <div
+      ref="pillRef"
+      tabindex="0"
+      class="relative touch-none select-none cursor-pointer overflow-hidden rounded-full border-0 bg-white/10 text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.96),inset_0_-1px_0.5px_rgba(255,255,255,0.86),0_6px_18px_rgba(0,0,0,0.24)] outline-none backdrop-blur-xl transition-[width,height,background-color] duration-250 ease-out"
+      :class="karaokeEnabled ? 'h-24 w-10' : 'size-10'"
+      :role="karaokeEnabled ? 'slider' : 'button'"
+      :aria-orientation="karaokeEnabled ? 'vertical' : undefined"
+      :aria-label="t('player.karaoke')"
+      :title="t('player.karaoke')"
+      :aria-pressed="karaokeEnabled"
+      :aria-valuenow="karaokeEnabled ? Math.round(sliderValue * 100) : undefined"
+      :aria-valuemin="karaokeEnabled ? 0 : undefined"
+      :aria-valuemax="karaokeEnabled ? 100 : undefined"
+      @pointerdown="onPillDown"
+      @pointermove="onPillMove"
+      @pointerup="onPillUp"
+      @pointercancel="onPillCancel"
+      @contextmenu.prevent="disable()"
+    >
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 bg-white/95 transition-[height,opacity] duration-150"
+        :class="karaokeEnabled ? 'opacity-100' : 'opacity-0'"
+        :style="{ height: `${Math.round(sliderValue * 100)}%` }"
+      />
+      <IconSpAmKaraoke
+        class="pointer-events-none absolute bottom-1.5 left-1/2 size-6 -translate-x-1/2"
+        :class="karaokeEnabled && sliderValue >= 0.22 ? 'text-[#3f3b38]' : 'text-white'"
+      />
+    </div>
+
     <SButton
       type="cover"
       variant="secondary"
@@ -109,35 +183,6 @@ const onVocalInput = (event: Event): void => {
             />
           </span>
         </button>
-
-        <div class="mt-2 border-t border-on-surface/10 pt-2">
-          <div class="flex items-center justify-between px-1">
-            <span class="text-sm">{{ t("settings.karaokeEnabled.label") }}</span>
-            <button
-              type="button"
-              class="rounded-full px-3 py-1 text-xs"
-              :class="
-                karaokeEnabled ? 'bg-primary text-white' : 'bg-on-surface/15 text-on-surface/70'
-              "
-              @click="toggle()"
-            >
-              {{ karaokeEnabled ? "ON" : "OFF" }}
-            </button>
-          </div>
-          <div v-if="karaokeEnabled" class="mt-2 flex items-center gap-2 px-1">
-            <IconLucideMic2 class="size-4 shrink-0 text-on-surface/55" />
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.01"
-              :value="sliderValue"
-              class="h-1.5 w-full cursor-pointer accent-primary"
-              :aria-label="t('settings.karaokeEnabled.label')"
-              @input="onVocalInput"
-            />
-          </div>
-        </div>
       </div>
     </Transition>
   </div>
