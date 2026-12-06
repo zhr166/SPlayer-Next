@@ -24,3 +24,15 @@
 参考版本：`a67c4e2efc616b164ca001e1a4bb306fb3f606b8`（2026-08-25）。
 原项目采用 AGPL-3.0-or-later；本项目同样采用 AGPL-3.0，因此该改写实现按
 AGPL-3.0-or-later 提供。完整许可证文本见本仓库 [LICENSE](LICENSE)。
+
+## SPlayer-Next: Professional Edition
+
+动态封面边缘光晕、Liquid Glass UI、K 歌人声分离入口、竖屏窗口布局与部分 AM 布局增强移植自
+[macOS-Terminal/SPlayer-Next-PE](https://github.com/macOS-Terminal/SPlayer-Next-PE)。
+
+- 项目作者：macOS-Terminal 及 PE 分支贡献者
+- 许可证：AGPL-3.0-only
+- PE 相关能力的前序来源包括 [kid141252010/SPlayer-Next](https://github.com/kid141252010/SPlayer-Next)（动态封面、Dolby Atmos 等）
+- Liquid Glass 运行时资源位于 `src/vendor/liquid-glass-ui`，遵循 PE 仓库中的原始许可与声明
+
+本项目的移植工作保留原有版权与许可声明，修改部分同样以 AGPL-3.0 发布。
