@@ -270,7 +270,7 @@ const menuItemClass = computed(() =>
   [
     "flex items-center gap-2 px-2 py-1.5 rounded-md outline-none select-none cursor-pointer data-[disabled]:opacity-40 data-[disabled]:pointer-events-none",
     props.cover
-      ? "text-cover data-[highlighted]:bg-cover/15"
+      ? "text-white data-[highlighted]:bg-white/15"
       : "text-on-surface data-[highlighted]:bg-on-surface/12",
   ].join(" "),
 );
@@ -330,7 +330,7 @@ const menuItemClass = computed(() =>
                 <span
                   v-if="item.description"
                   class="truncate text-xs leading-snug"
-                  :class="cover ? 'text-cover/70' : 'text-on-surface-variant/80'"
+                  :class="cover ? 'text-white/70' : 'text-on-surface-variant/80'"
                 >
                   {{ item.description }}
                 </span>
