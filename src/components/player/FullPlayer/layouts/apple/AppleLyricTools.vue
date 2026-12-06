@@ -230,7 +230,7 @@ const onPillCancel = (event: PointerEvent): void => {
     >
       <div
         v-if="open"
-        class="absolute right-0 top-11 z-30 w-64 rounded-2xl border border-on-surface/15 bg-surface-panel/90 p-3 text-on-surface shadow-2xl backdrop-blur-2xl"
+        class="absolute right-0 top-11 z-30 w-64 rounded-2xl border border-on-surface/15 bg-surface-panel/72 p-3 text-on-surface backdrop-saturate-150 shadow-2xl backdrop-blur-2xl"
       >
         <p class="px-1 pb-2 text-xs font-medium text-on-surface/55">
           {{ t("player.lyricTools") }}
@@ -238,7 +238,7 @@ const onPillCancel = (event: PointerEvent): void => {
 
         <button
           type="button"
-          class="flex w-full items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-on-surface/10"
+          class="flex w-full appearance-none items-center justify-between rounded-xl border border-solid border-white/15 bg-white/10 px-2.5 py-2 text-sm text-on-surface transition-colors hover:bg-white/15"
           @click="toggleTranslation"
         >
           <span>{{ t("settings.showTranslation.label") }}</span>
@@ -255,7 +255,7 @@ const onPillCancel = (event: PointerEvent): void => {
 
         <button
           type="button"
-          class="flex w-full items-center justify-between rounded-lg px-2 py-2 text-sm hover:bg-on-surface/10"
+          class="flex w-full appearance-none items-center justify-between rounded-xl border border-solid border-white/15 bg-white/10 px-2.5 py-2 text-sm text-on-surface transition-colors hover:bg-white/15"
           @click="toggleRomanization"
         >
           <span>{{ t("settings.showRomanization.label") }}</span>
