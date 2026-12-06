@@ -156,6 +156,7 @@ onBeforeUnmount(() => {
           <PlayerCover
             class="size-full [&_img]:!object-cover [&_video]:!object-cover"
             :class="!landscapeImmersive && !isPlaying ? 'scale-95' : 'scale-100'"
+            @motion-ready="landscapeMotionReady = $event"
           />
           <div
             class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent via-45% to-black/50 transition-opacity duration-600"
