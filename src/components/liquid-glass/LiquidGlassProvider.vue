@@ -47,11 +47,13 @@ const syncRuntimeState = (): void => {
   if (!enabled.value) {
     delete root.dataset.uiStyle;
     delete root.dataset.lgFollowTheme;
+    delete root.dataset.lgPerf;
     document.body.classList.remove("light");
     return;
   }
   root.dataset.uiStyle = "liquidGlass";
   root.dataset.lgFollowTheme = followTheme.value ? "true" : "false";
+  root.dataset.lgPerf = settings.appearance.liquidGlassPerformance ? "true" : "";
   const glassTheme = isDark.value ? "dark" : "light";
   const accent = resolvedAccent.value;
   if (!libraryInitialized) {
@@ -85,6 +87,7 @@ watch(
     tintValue,
     followTheme,
     () => settings.appearance.liquidGlassAccentColor,
+    () => settings.appearance.liquidGlassPerformance,
     () => theme.activeColor,
     () => theme.source,
   ],
@@ -97,6 +100,7 @@ onBeforeUnmount(() => {
   stopTintListener = null;
   delete document.documentElement.dataset.uiStyle;
   delete document.documentElement.dataset.lgFollowTheme;
+  delete document.documentElement.dataset.lgPerf;
   document.body.classList.remove("light");
 });
 </script>

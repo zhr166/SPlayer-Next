@@ -3034,6 +3034,10 @@
       "previewSubtitle": "拖动滑块实时体验透明折射与色调对比度变化",
       "previewButton": "交互光学演示"
     },
+    "liquidGlassPerformance": {
+      "label": "性能模式",
+      "description": "降低玻璃模糊与按钮合成开销，保留基础折射效果"
+    },
     "liquidGlassSubpage": {
       "showMap": "切换到地图场景",
       "showScene": "切换到风景场景",

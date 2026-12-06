@@ -61,6 +61,13 @@ const followThemeColor = computed<boolean>({
   },
 });
 
+const performanceMode = computed<boolean>({
+  get: () => settings.appearance.liquidGlassPerformance === true,
+  set: (v) => {
+    settings.appearance.liquidGlassPerformance = v;
+  },
+});
+
 const accentOptions = computed(() => [
   {
     key: "multicolor",
@@ -311,6 +318,20 @@ onBeforeUnmount(() => {
         <p class="m-0 px-1 text-xs leading-relaxed text-on-surface-variant/75">
           {{ t("settings.liquidGlassOpacity.hint") }}（{{ percent }}% · {{ modeLabel }}）
         </p>
+
+        <div
+          class="flex items-center justify-between gap-3 rounded-2xl bg-surface-panel/70 border border-solid border-outline-variant/18 px-3.5 py-3"
+        >
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-on-surface">
+              {{ t("settings.liquidGlassPerformance.label") }}
+            </div>
+            <div class="text-xs text-on-surface-variant/75 mt-0.5">
+              {{ t("settings.liquidGlassPerformance.description") }}
+            </div>
+          </div>
+          <SSwitch v-model="performanceMode" />
+        </div>
 
         <!-- 跟随全局主题取色 + 强调色预设选择 -->
         <div

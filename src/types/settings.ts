@@ -410,6 +410,8 @@ export interface AppearanceSettings {
   liquidGlassFollowThemeColor: boolean;
   /** Liquid Glass 手动强调色 */
   liquidGlassAccentColor: string;
+  /** Liquid Glass 性能模式 */
+  liquidGlassPerformance: boolean;
   /** 布局模式 */
   layoutMode: LayoutMode;
   /** 路由切换动效 */

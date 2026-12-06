@@ -3034,6 +3034,10 @@
       "previewSubtitle": "Drag the slider to preview Clear optics vs. Tinted legibility live",
       "previewButton": "Optical Preview"
     },
+    "liquidGlassPerformance": {
+      "label": "Performance Mode",
+      "description": "Reduce glass blur and button compositing cost while keeping basic refraction"
+    },
     "liquidGlassSubpage": {
       "showMap": "Switch to Map Scene",
       "showScene": "Switch to Photo Scene",

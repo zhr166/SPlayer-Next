@@ -110,6 +110,7 @@ export const useSettingsStore = defineStore(
       liquidGlassOpacity: 0.5,
       liquidGlassFollowThemeColor: true,
       liquidGlassAccentColor: "multicolor",
+      liquidGlassPerformance: false,
       layoutMode: "default",
       routeTransition: "fade",
       sidebarCollapsed: false,
