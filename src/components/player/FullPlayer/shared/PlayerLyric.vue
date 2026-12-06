@@ -150,6 +150,9 @@ const lyricSubFontSize = computed(() => {
       :style="{
         '--lp-credit-opacity': '1',
         '--lp-sub-font-size': lyricSubFontSize,
+        '--lp-color': settings.lyric.lyricBlendMode === 'apple-music' ? '#ffffff' : undefined,
+        '--lp-sub-opacity': settings.lyric.lyricBlendMode === 'apple-music' ? '0.36' : undefined,
+        '--amll-lp-color': settings.lyric.lyricBlendMode === 'apple-music' ? '#ffffff' : undefined,
         fontWeight: String(settings.lyric.fontWeight),
         fontFamily: settings.lyric.fontFamily || undefined,
         '--lyric-font-zh': settings.lyric.fontFamilyChinese || undefined,
@@ -171,7 +174,9 @@ const lyricSubFontSize = computed(() => {
         :align-position="settings.lyric.alignPosition"
         :word-fade-width="settings.lyric.wordFadeWidth"
         :spring-config="springConfig"
-        :inactive-alpha="settings.lyric.inactiveAlpha"
+        :inactive-alpha="
+          settings.lyric.lyricBlendMode === 'apple-music' ? 0.36 : settings.lyric.inactiveAlpha
+        "
         :hide-passed-lines="settings.lyric.hidePassedLines"
         :enable-blur="effectiveEnableBlur"
         :enable-word-highlight="settings.lyric.enableWordHighlight"
@@ -231,5 +236,25 @@ const lyricSubFontSize = computed(() => {
     hsla(0, 0%, 100%, 0.6) 85%,
     hsla(0, 0%, 100%, 0)
   );
+}
+
+.lyric-area {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+.lyric-area[data-lyric-blend="apple-music"] {
+  text-shadow: none !important;
+  isolation: auto;
+}
+
+.lyric-area[data-lyric-blend="apple-music"] :deep(.lp-line) {
+  mix-blend-mode: normal;
+}
+
+.lyric-area[data-lyric-blend="apple-music"] :deep(.lp-line.active) {
+  mix-blend-mode: normal;
+  opacity: 1 !important;
+  color: #ffffff !important;
+  --ba: 1 !important;
 }
 </style>
