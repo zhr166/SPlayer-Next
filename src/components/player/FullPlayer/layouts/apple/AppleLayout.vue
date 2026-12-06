@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
     <div class="app-no-drag absolute top-4 left-1/2 -translate-x-1/2 z-20">
       <AppleThumb />
     </div>
-    <div class="landscape-root absolute top-14 inset-x-0 bottom-16">
+    <div class="landscape-root absolute inset-0">
       <!-- 左侧可变形封面舞台：方形卡片 ↔ 左上角羽化沉浸封面 -->
       <div
         class="landscape-cover-stage pointer-events-none"
@@ -173,39 +173,44 @@ onBeforeUnmount(() => {
       >
         <AppleControls />
       </div>
-      <!-- 右上歌词工具 -->
-      <div class="absolute top-0 right-3.5 z-30">
-        <AppleLyricTools />
-      </div>
-      <!-- 右侧歌词 -->
-      <div
-        class="group absolute inset-y-0 right-0 w-[55%] pr-20 flex flex-col transition-opacity duration-500 ease-[cubic-bezier(0.5,0,0.5,1)]"
-        :class="[
-          lyricVisible && commentsMode !== 'full' ? 'opacity-100' : 'opacity-0 pointer-events-none',
-          lyricTransitioning && '[will-change:opacity]',
-        ]"
-      >
-        <PlayerLyric :visible="lyricVisible" />
-        <LyricActions />
-      </div>
-      <!-- 全屏内嵌评论：AM 布局与经典模式一致 -->
-      <PlayerComments :mode="commentsMode === 'full' ? 'full' : 'half'" width="45%" />
-      <!-- 播放队列 -->
-      <div
-        class="absolute inset-y-0 right-0 w-[55%] pl-4 py-6 flex items-center"
-        :class="status.fullQueueOpen ? '' : 'pointer-events-none'"
-      >
-        <!-- 封面需移开时延后淡入 -->
-        <Transition
-          :enter-active-class="`transition-opacity duration-500 ${centeredWithoutQueue ? 'delay-250' : ''}`"
-          enter-from-class="opacity-0"
-          leave-active-class="transition-opacity duration-500"
-          leave-to-class="opacity-0"
+      <!-- 右侧工具、歌词、评论与队列 -->
+      <div class="absolute inset-x-0 top-14 bottom-16 z-10">
+        <!-- 右上歌词工具 -->
+        <div class="absolute top-0 right-3.5 z-30">
+          <AppleLyricTools />
+        </div>
+        <!-- 右侧歌词 -->
+        <div
+          class="group absolute inset-y-0 right-0 w-[55%] pr-20 flex flex-col transition-opacity duration-500 ease-[cubic-bezier(0.5,0,0.5,1)]"
+          :class="[
+            lyricVisible && commentsMode !== 'full'
+              ? 'opacity-100'
+              : 'opacity-0 pointer-events-none',
+            lyricTransitioning && '[will-change:opacity]',
+          ]"
         >
-          <div v-if="status.fullQueueOpen" class="w-full h-full">
-            <QueuePanel @close="status.fullQueueOpen = false" />
-          </div>
-        </Transition>
+          <PlayerLyric :visible="lyricVisible" />
+          <LyricActions />
+        </div>
+        <!-- 全屏内嵌评论：AM 布局与经典模式一致 -->
+        <PlayerComments :mode="commentsMode === 'full' ? 'full' : 'half'" width="45%" />
+        <!-- 播放队列 -->
+        <div
+          class="absolute inset-y-0 right-0 w-[55%] pl-4 py-6 flex items-center"
+          :class="status.fullQueueOpen ? '' : 'pointer-events-none'"
+        >
+          <!-- 封面需移开时延后淡入 -->
+          <Transition
+            :enter-active-class="`transition-opacity duration-500 ${centeredWithoutQueue ? 'delay-250' : ''}`"
+            enter-from-class="opacity-0"
+            leave-active-class="transition-opacity duration-500"
+            leave-to-class="opacity-0"
+          >
+            <div v-if="status.fullQueueOpen" class="w-full h-full">
+              <QueuePanel @close="status.fullQueueOpen = false" />
+            </div>
+          </Transition>
+        </div>
       </div>
     </div>
     <!-- 底部功能栏：隔空投送 / 评论 / 歌词 / 播放列表 -->
@@ -285,7 +290,10 @@ onBeforeUnmount(() => {
 .landscape-root {
   --apple-left-inset: clamp(44px, 5vw, 84px);
   --apple-col-w: min(48vh, 34vw);
-  --apple-stack-top: max(40px, calc(40px + (100% - 80px - var(--apple-col-w) - 3.2vh - 220px) / 2));
+  --apple-stack-top: max(
+    56px,
+    calc(56px + (100% - 120px - var(--apple-col-w) - 3.2vh - 220px) / 2)
+  );
   --apple-solo-shift: calc(50vw - var(--apple-col-w) / 2 - var(--apple-left-inset));
 }
 
