@@ -4,6 +4,7 @@ import { useMediaStore } from "@/stores/media";
 import { useSettingsStore } from "@/stores/settings";
 import PlayerComments from "../../shared/PlayerComments.vue";
 import AppleBarIcons from "./AppleBarIcons.vue";
+import AppleLyricTools from "./AppleLyricTools.vue";
 import "./amllMediaButton.css";
 
 const status = useStatusStore();
@@ -92,6 +93,10 @@ onBeforeUnmount(() => {
       :class="status.fullCommentsOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'"
     >
       <AppleControls />
+    </div>
+    <!-- 右上歌词工具 -->
+    <div class="absolute top-0 right-3.5 z-30">
+      <AppleLyricTools />
     </div>
     <!-- 右侧歌词 -->
     <div
