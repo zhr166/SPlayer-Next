@@ -116,14 +116,16 @@ onBeforeUnmount(() => {
         <AppleControls />
       </div>
     </div>
-    <div
-      v-if="status.fullQueueOpen"
-      class="absolute inset-0 z-30 flex flex-col bg-black/40 px-3 pb-24 pt-14 backdrop-blur-xl"
-    >
-      <div class="min-h-0 flex-1">
-        <QueuePanel compact @close="status.fullQueueOpen = false" />
+    <Transition name="am-portrait-queue">
+      <div
+        v-if="status.fullQueueOpen"
+        class="absolute inset-0 z-30 flex flex-col bg-black/40 px-3 pb-24 pt-14 backdrop-blur-xl"
+      >
+        <div class="min-h-0 flex-1">
+          <QueuePanel compact @close="status.fullQueueOpen = false" />
+        </div>
       </div>
-    </div>
+    </Transition>
     <div class="absolute inset-x-0 bottom-0 z-20 flex h-24 items-start px-6 pt-2">
       <AppleBarIcons mode="portrait" />
     </div>
@@ -260,6 +262,19 @@ onBeforeUnmount(() => {
 .am-portrait-fade-leave-to {
   opacity: 0;
   transform: translateY(-6px) scale(0.99);
+}
+
+.am-portrait-queue-enter-active,
+.am-portrait-queue-leave-active {
+  transition:
+    opacity 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.am-portrait-queue-enter-from,
+.am-portrait-queue-leave-to {
+  opacity: 0;
+  transform: translateY(14px);
 }
 </style>
 
