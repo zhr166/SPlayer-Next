@@ -3,6 +3,9 @@ import { useStatusStore } from "@/stores/status";
 import { useMediaStore } from "@/stores/media";
 import { useSettingsStore } from "@/stores/settings";
 import { usePortraitMode } from "@/composables/usePortraitMode";
+import { useSwipeGesture } from "@/composables/useSwipeGesture";
+import { setPlayerExpanded } from "@/services/playerTransition";
+import * as player from "@/core/player";
 import PlayerComments from "../../shared/PlayerComments.vue";
 import AppleBarIcons from "./AppleBarIcons.vue";
 import AppleLyricTools from "./AppleLyricTools.vue";
@@ -12,6 +15,17 @@ const status = useStatusStore();
 const media = useMediaStore();
 const settings = useSettingsStore();
 const { isPortrait } = usePortraitMode();
+const portraitCoverRef = ref<HTMLElement | null>(null);
+
+/** 竖屏封面手势：左右切歌，下滑收起播放器 */
+useSwipeGesture(portraitCoverRef, {
+  threshold: 52,
+  onSwipe: (direction) => {
+    if (direction === "down") setPlayerExpanded(false);
+    else if (direction === "left") void player.nextTrack();
+    else if (direction === "right") void player.prevTrack();
+  },
+});
 const { showLyric, isPlaying } = storeToRefs(status);
 
 const hasLyric = computed(() => media.parsedLyric.length > 0 || media.lyricLoading);
@@ -65,10 +79,13 @@ onBeforeUnmount(() => {
           <PlayerLyric :visible="lyricVisible" />
           <LyricActions />
         </div>
-        <PlayerCover
+        <div
           v-else
-          class="aspect-square w-[min(86vw,46vh)] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
-        />
+          ref="portraitCoverRef"
+          class="aspect-square w-[min(86vw,46vh)] touch-pan-y rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+        >
+          <PlayerCover class="size-full overflow-hidden rounded-2xl" />
+        </div>
       </div>
       <div class="shrink-0 pt-3">
         <AppleControls />
