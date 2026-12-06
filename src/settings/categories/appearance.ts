@@ -359,6 +359,28 @@ const appearanceCategory: SettingCategory = {
           tag: { text: "Beta" },
         },
         {
+          key: "landscapeImmersiveCover",
+          type: "select",
+          binding: { store: "settings", path: "player.landscapeImmersiveCover" },
+          options: [
+            { value: "always", labelKey: "settings.immersiveCoverMode.always" },
+            { value: "dynamic", labelKey: "settings.immersiveCoverMode.dynamic" },
+            { value: "off", labelKey: "settings.immersiveCoverMode.off" },
+          ],
+          defaultValue: "dynamic",
+        },
+        {
+          key: "portraitImmersiveCover",
+          type: "select",
+          binding: { store: "settings", path: "player.portraitImmersiveCover" },
+          options: [
+            { value: "always", labelKey: "settings.immersiveCoverMode.always" },
+            { value: "dynamic", labelKey: "settings.immersiveCoverMode.dynamic" },
+            { value: "off", labelKey: "settings.immersiveCoverMode.off" },
+          ],
+          defaultValue: "always",
+        },
+        {
           key: "autoImmersive",
           type: "switch",
           binding: { store: "settings", path: "player.autoImmersive" },

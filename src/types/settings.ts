@@ -16,6 +16,8 @@ export type CoverLayout = "default" | "fullscreen";
 /** 自动发音的对齐方式 */
 export type PronunciationAlignment = "auto" | "word" | "line";
 
+export type ImmersiveCoverMode = "always" | "dynamic" | "off";
+
 export type PlayerLayout = "classic" | "fullCover" | "fullLyric" | "apple";
 
 /**
@@ -343,6 +345,10 @@ export interface PlayerSettings {
   motionCoverSource: MotionCoverSource;
   /** 全屏播放器自动进入沉浸模式（隐藏顶/底栏与鼠标） */
   autoImmersive: boolean;
+  /** 竖屏沉浸封面 */
+  portraitImmersiveCover: ImmersiveCoverMode;
+  /** 横屏沉浸封面 */
+  landscapeImmersiveCover: ImmersiveCoverMode;
   /** K 歌模式 */
   karaokeEnabled: boolean;
   /** 人声保留比例 0..1 */

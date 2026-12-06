@@ -1685,6 +1685,19 @@
       "am": "仅 AM",
       "amFirst": "AM 优先"
     },
+    "landscapeImmersiveCover": {
+      "label": "横屏沉浸封面",
+      "description": "Apple 布局横屏歌词与分栏播放页在左侧使用铺满柔化沉浸封面"
+    },
+    "portraitImmersiveCover": {
+      "label": "竖屏沉浸封面",
+      "description": "竖屏播放页使用铺满的沉浸封面背景，支持总是生效、仅动态封面生效或关闭"
+    },
+    "immersiveCoverMode": {
+      "always": "总是生效",
+      "dynamic": "仅动态封面生效",
+      "off": "关闭"
+    },
     "autoImmersive": {
       "label": "自动沉浸模式",
       "description": "鼠标静止或离开窗口时，自动隐藏全屏播放器顶/底栏与鼠标"

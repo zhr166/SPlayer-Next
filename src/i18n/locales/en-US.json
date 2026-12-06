@@ -1685,6 +1685,19 @@
       "am": "AM Only",
       "amFirst": "Prefer AM"
     },
+    "landscapeImmersiveCover": {
+      "label": "Landscape Immersive Cover",
+      "description": "Apple 布局横屏歌词与分栏播放页在左侧使用铺满柔化沉浸封面"
+    },
+    "portraitImmersiveCover": {
+      "label": "Portrait Immersive Cover",
+      "description": "竖屏播放页使用铺满的沉浸封面背景，支持总是生效、仅动态封面生效或关闭"
+    },
+    "immersiveCoverMode": {
+      "always": "总是生效",
+      "dynamic": "仅动态封面生效",
+      "off": "关闭"
+    },
     "autoImmersive": {
       "label": "Auto Immersive Mode",
       "description": "Hide top/bottom bars and the cursor when the mouse is idle or leaves the window"

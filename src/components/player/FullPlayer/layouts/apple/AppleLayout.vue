@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { useStatusStore } from "@/stores/status";
 import { useMediaStore } from "@/stores/media";
+import { useSettingsStore } from "@/stores/settings";
 import { useFullPlayer } from "../../context";
 import PlayerComments from "../../shared/PlayerComments.vue";
 import "./amllMediaButton.css";
 
 const status = useStatusStore();
 const media = useMediaStore();
+const settings = useSettingsStore();
 const { showLyric, isPlaying } = storeToRefs(status);
 const { onBarEnter, onBarLeave } = useFullPlayer();
 
@@ -21,6 +23,13 @@ const infoCentered = computed(() => !status.fullQueueOpen && centeredWithoutQueu
 const lyricVisible = computed(() => showLyric.value && hasLyric.value && !status.fullQueueOpen);
 
 const hasTrack = computed(() => !!media.track);
+/** 横屏沉浸封面：always 或 dynamic 且存在动态封面时生效 */
+const landscapeImmersive = computed(
+  () =>
+    settings.player.landscapeImmersiveCover !== "off" &&
+    (settings.player.landscapeImmersiveCover === "always" ||
+      settings.player.motionCoverSource !== "off"),
+);
 
 /** 全屏内嵌评论布局：off 关闭、half 左半屏、full 全屏 */
 const commentsMode = computed<"off" | "half" | "full">(() => {
@@ -67,6 +76,16 @@ const toggleQueue = (): void => {
     <AppleThumb />
   </div>
   <div class="absolute top-14 inset-x-0 bottom-16">
+    <!-- 横屏沉浸封面背景 -->
+    <div v-if="landscapeImmersive" class="landscape-immersive-bg absolute inset-0 -z-1">
+      <SImg
+        v-if="media.track?.cover"
+        :src="media.track.cover"
+        :alt="media.track.title ?? ''"
+        class="size-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/25 via-black/45 to-surface/95" />
+    </div>
     <!-- 左侧封面与控制 -->
     <div
       class="absolute inset-y-0 left-0 w-[45%] flex items-center justify-center transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.5,0,0.5,1)]"
@@ -154,3 +173,16 @@ const toggleQueue = (): void => {
     </SButton>
   </div>
 </template>
+
+<style scoped>
+.landscape-immersive-bg {
+  overflow: hidden;
+  border-radius: 0 24px 24px 0;
+  mask-image: linear-gradient(to right, black 0%, black 45%, transparent 100%);
+}
+
+.landscape-immersive-bg :deep(img) {
+  transform: scale(1.08);
+  filter: saturate(1.15) brightness(0.72) blur(2px);
+}
+</style>

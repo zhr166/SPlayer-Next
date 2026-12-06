@@ -161,6 +161,8 @@ export const useSettingsStore = defineStore(
       followCoverColor: true,
       motionCoverSource: "off",
       autoImmersive: true,
+      portraitImmersiveCover: "always",
+      landscapeImmersiveCover: "dynamic",
       karaokeEnabled: false,
       karaokeVocalGain: 0.12,
       outputDevice: null,
