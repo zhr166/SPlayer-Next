@@ -129,8 +129,10 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </Transition>
-    <div class="absolute inset-x-0 bottom-0 z-20 flex h-24 items-start px-6 pt-2">
-      <AppleBarIcons mode="portrait" />
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-24 items-start px-6 pt-2"
+    >
+      <AppleBarIcons class="pointer-events-auto" mode="portrait" />
     </div>
   </template>
   <template v-else>
