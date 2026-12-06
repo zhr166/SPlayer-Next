@@ -114,7 +114,7 @@ const artistMenuItems = computed<DropdownMenuItem[]>(() => {
   for (const artist of artists.value) {
     items.push({
       key: `artist:${artist.id ?? artist.name}`,
-      label: t("player.artistAlbumLinks.artist"),
+      label: `${t("player.artistAlbumLinks.artist")} · ${artist.name}`,
       description: artist.name,
       icon: markRaw(IconLucideMic),
       disabled: !isArtistLinkable(artist),
@@ -124,7 +124,7 @@ const artistMenuItems = computed<DropdownMenuItem[]>(() => {
   if (album) {
     items.push({
       key: "album",
-      label: t("player.artistAlbumLinks.album"),
+      label: `${t("player.artistAlbumLinks.album")} · ${album.name}`,
       description: album.name,
       icon: markRaw(IconLucideDisc3),
       disabled: !isAlbumLinkable.value,
