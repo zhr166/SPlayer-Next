@@ -83,22 +83,25 @@ onBeforeUnmount(() => {
     <PlayerTopBar />
     <div class="absolute inset-0 flex flex-col px-5 pb-28 pt-16">
       <div class="relative flex min-h-0 flex-1 items-center justify-center">
-        <div v-if="lyricVisible" class="size-full">
-          <PlayerLyric :visible="lyricVisible" />
-          <LyricActions />
-        </div>
-        <div
-          v-else
-          ref="portraitCoverRef"
-          class="portrait-cover-stage touch-pan-y"
-          :data-immersive="portraitImmersive ? 'true' : 'false'"
-        >
-          <PlayerCover class="size-full overflow-hidden rounded-[inherit]" />
+        <Transition name="am-portrait-fade" mode="out-in">
+          <div v-if="lyricVisible" key="lyrics" class="size-full">
+            <PlayerLyric :visible="lyricVisible" />
+            <LyricActions />
+          </div>
           <div
-            class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35 transition-opacity duration-500"
-            :class="portraitImmersive ? 'opacity-100' : 'opacity-0'"
-          />
-        </div>
+            v-else
+            key="cover"
+            ref="portraitCoverRef"
+            class="portrait-cover-stage touch-pan-y"
+            :data-immersive="portraitImmersive ? 'true' : 'false'"
+          >
+            <PlayerCover class="size-full overflow-hidden rounded-[inherit]" />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35 transition-opacity duration-500"
+              :class="portraitImmersive ? 'opacity-100' : 'opacity-0'"
+            />
+          </div>
+        </Transition>
       </div>
       <div class="shrink-0 pt-3">
         <AppleControls />
@@ -231,6 +234,23 @@ onBeforeUnmount(() => {
   border-radius: 0;
   box-shadow: none;
   mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
+}
+
+.am-portrait-fade-enter-active,
+.am-portrait-fade-leave-active {
+  transition:
+    opacity 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.am-portrait-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+}
+
+.am-portrait-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.99);
 }
 </style>
 
