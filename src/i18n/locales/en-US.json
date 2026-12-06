@@ -2935,6 +2935,10 @@
       "translation": "Lyrics + Translation",
       "word": "Word by Word"
     },
+    "amllTextAutospace": {
+      "label": "Pangu Spacing",
+      "description": "Add visual spacing between CJK and Latin letters or digits in lyric text without modifying the original lyrics"
+    },
     "autoGenerateWordByWord": {
       "label": "Auto-generate Word Effect",
       "description": "Generate word-by-word effects for line-timed lyrics"

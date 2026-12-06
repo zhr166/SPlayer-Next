@@ -214,6 +214,7 @@ export const useSettingsStore = defineStore(
       translationFontSizeFollowMain: true,
       translationFontSize: 24,
       autoGenerateWordByWord: false,
+      amllTextAutospace: false,
       fontSize: 48,
       fontWeight: 700,
       lyricBlendMode: "normal",

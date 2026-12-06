@@ -2935,6 +2935,10 @@
       "translation": "歌词+翻译",
       "word": "逐字"
     },
+    "amllTextAutospace": {
+      "label": "Pangu 化（中西文间距）",
+      "description": "自动为主歌词正文中的中日文与西文字母、数字添加视觉间距，不修改原始歌词"
+    },
     "autoGenerateWordByWord": {
       "label": "自动生成逐字效果",
       "description": "为非逐字歌词生成逐字效果"

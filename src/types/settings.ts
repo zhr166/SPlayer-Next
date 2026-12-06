@@ -182,6 +182,8 @@ export interface LyricSettings {
   translationFontSize: number;
   /** 无逐字歌词时按字符自动生成 */
   autoGenerateWordByWord: boolean;
+  /** AMLL 主歌词正文的 Pangu 化视觉间距 */
+  amllTextAutospace: boolean;
   /** 歌词字号（px，自适应关闭时生效） */
   fontSize: number;
   /** 歌词字重（100~900） */
