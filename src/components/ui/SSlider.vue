@@ -39,6 +39,8 @@ export interface SSliderProps {
   cover?: boolean;
   /** 过渡发光模式 */
   glow?: boolean;
+  /** 强制使用原生滑块 */
+  plain?: boolean;
 }
 
 const props = withDefaults(defineProps<SSliderProps>(), {
@@ -60,6 +62,7 @@ const props = withDefaults(defineProps<SSliderProps>(), {
   centerFill: false,
   cover: false,
   glow: false,
+  plain: false,
 });
 
 const emit = defineEmits<{
@@ -86,7 +89,8 @@ const useLiquidGlassSlider = computed(
     !props.cover &&
     !props.glow &&
     !props.hideThumb &&
-    !props.centerFill,
+    !props.centerFill &&
+    !props.plain,
 );
 
 const glassSliderHostRef = ref<HTMLElement | null>(null);
