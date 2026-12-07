@@ -104,14 +104,18 @@ onBeforeUnmount(() => {
             class="portrait-cover-stage touch-pan-y"
             :data-immersive="portraitImmersive ? 'true' : 'false'"
           >
-            <PlayerCover
-              class="size-full [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
+            <div
+              class="size-full origin-center transform-gpu [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)]"
               :class="[
                 portraitImmersive ? 'rounded-none' : 'rounded-2xl',
                 isPlaying ? 'scale-100' : 'scale-90',
               ]"
-              @motion-ready="portraitMotionReady = $event"
-            />
+            >
+              <PlayerCover
+                class="size-full overflow-hidden rounded-[inherit]"
+                @motion-ready="portraitMotionReady = $event"
+              />
+            </div>
             <div
               class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35 transition-opacity duration-500"
               :class="portraitImmersive ? 'opacity-100' : 'opacity-0'"
@@ -159,14 +163,18 @@ onBeforeUnmount(() => {
           :class="{ 'landscape-cover-mask--active': landscapeImmersive }"
           :data-immersive="landscapeImmersive ? 'true' : 'false'"
         >
-          <PlayerCover
-            class="size-full [&_img]:!object-cover [&_video]:!object-cover [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
+          <div
+            class="size-full origin-center transform-gpu [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)]"
             :class="[
               landscapeImmersive ? 'rounded-none' : 'rounded-xl',
               !landscapeImmersive && !isPlaying ? 'scale-90' : 'scale-100',
             ]"
-            @motion-ready="landscapeMotionReady = $event"
-          />
+          >
+            <PlayerCover
+              class="size-full [&_img]:!object-cover [&_video]:!object-cover"
+              @motion-ready="landscapeMotionReady = $event"
+            />
+          </div>
           <div
             class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent via-45% to-black/50 transition-opacity duration-600"
             :class="landscapeImmersive ? 'opacity-100' : 'opacity-0'"
