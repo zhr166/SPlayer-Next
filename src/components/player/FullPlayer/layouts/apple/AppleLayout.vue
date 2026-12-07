@@ -105,11 +105,9 @@ onBeforeUnmount(() => {
             :data-immersive="portraitImmersive ? 'true' : 'false'"
           >
             <PlayerCover
-              class="[transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
+              class="[transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)]"
               :class="[
-                portraitImmersive
-                  ? 'size-full rounded-none'
-                  : 'aspect-square w-full rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.3)]',
+                portraitImmersive ? 'size-full rounded-none' : 'aspect-square w-full rounded-2xl',
                 isPlaying ? 'scale-100' : 'scale-90',
               ]"
               @motion-ready="portraitMotionReady = $event"
@@ -162,11 +160,9 @@ onBeforeUnmount(() => {
           :data-immersive="landscapeImmersive ? 'true' : 'false'"
         >
           <PlayerCover
-            class="[&_img]:!object-cover [&_video]:!object-cover [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
+            class="[&_img]:!object-cover [&_video]:!object-cover [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)]"
             :class="[
-              landscapeImmersive
-                ? 'size-full rounded-none'
-                : 'aspect-square w-full rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.3)]',
+              landscapeImmersive ? 'size-full rounded-none' : 'aspect-square w-full rounded-xl',
               !landscapeImmersive && !isPlaying ? 'scale-90' : 'scale-100',
             ]"
             @motion-ready="landscapeMotionReady = $event"
