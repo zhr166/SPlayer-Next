@@ -105,9 +105,11 @@ onBeforeUnmount(() => {
             :data-immersive="portraitImmersive ? 'true' : 'false'"
           >
             <PlayerCover
-              class="size-full [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)]"
+              class="[transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
               :class="[
-                portraitImmersive ? 'rounded-none' : 'rounded-2xl',
+                portraitImmersive
+                  ? 'size-full rounded-none'
+                  : 'aspect-square w-full rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.3)]',
                 isPlaying ? 'scale-100' : 'scale-90',
               ]"
               @motion-ready="portraitMotionReady = $event"
@@ -160,9 +162,11 @@ onBeforeUnmount(() => {
           :data-immersive="landscapeImmersive ? 'true' : 'false'"
         >
           <PlayerCover
-            class="size-full [&_img]:!object-cover [&_video]:!object-cover [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)]"
+            class="[&_img]:!object-cover [&_video]:!object-cover [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1),box-shadow_500ms_ease-out]"
             :class="[
-              landscapeImmersive ? 'rounded-none' : 'rounded-xl',
+              landscapeImmersive
+                ? 'size-full rounded-none'
+                : 'aspect-square w-full rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.3)]',
               !landscapeImmersive && !isPlaying ? 'scale-90' : 'scale-100',
             ]"
             @motion-ready="landscapeMotionReady = $event"
