@@ -105,16 +105,13 @@ onBeforeUnmount(() => {
             :data-immersive="portraitImmersive ? 'true' : 'false'"
           >
             <div
-              class="size-full origin-center transform-gpu [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)]"
+              class="size-full origin-center overflow-hidden [backface-visibility:hidden] [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)] will-change-transform"
               :class="[
                 portraitImmersive ? 'rounded-none' : 'rounded-2xl',
                 isPlaying ? 'scale-100' : 'scale-90',
               ]"
             >
-              <PlayerCover
-                class="size-full overflow-hidden rounded-[inherit]"
-                @motion-ready="portraitMotionReady = $event"
-              />
+              <PlayerCover class="size-full" @motion-ready="portraitMotionReady = $event" />
             </div>
             <div
               class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35 transition-opacity duration-500"
@@ -164,7 +161,7 @@ onBeforeUnmount(() => {
           :data-immersive="landscapeImmersive ? 'true' : 'false'"
         >
           <div
-            class="size-full origin-center transform-gpu [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)]"
+            class="size-full origin-center overflow-hidden [backface-visibility:hidden] [transition:transform_500ms_cubic-bezier(0.34,1.56,0.64,1)] will-change-transform"
             :class="[
               landscapeImmersive ? 'rounded-none' : 'rounded-xl',
               !landscapeImmersive && !isPlaying ? 'scale-90' : 'scale-100',
