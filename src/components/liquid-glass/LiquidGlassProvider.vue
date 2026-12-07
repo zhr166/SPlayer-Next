@@ -38,7 +38,6 @@ const resolvedAccent = computed(() => {
 });
 
 let libraryInitialized = false;
-let syncingFromLib = false;
 let stopTintListener: (() => void) | null = null;
 
 /** 同步全局材质标志、主题明暗、强调色与 liquid-glass-ui 运行时状态 */
@@ -67,19 +66,11 @@ const syncRuntimeState = (): void => {
       accentColor: accent,
     });
     libraryInitialized = true;
-    stopTintListener = LiquidGlassUI.onTintChange((tint) => {
-      if (syncingFromLib || !enabled.value) return;
-      const rounded = Number(tint.toFixed(2));
-      if (Math.abs((settings.appearance.liquidGlassOpacity ?? 0.5) - rounded) >= 0.01) {
-        settings.appearance.liquidGlassOpacity = rounded;
-      }
-    });
+    // 设置页滑块是唯一数据源；vendor 的 tint 回调会异步回写旧值，导致拖动/预设被弹回 50%
   } else {
     LiquidGlassUI.setTheme(glassTheme);
     LiquidGlassUI.setAccentColor(accent);
-    syncingFromLib = true;
     LiquidGlassUI.setTint(tintValue.value);
-    syncingFromLib = false;
   }
   document.body.classList.toggle("light", !isDark.value);
 };
