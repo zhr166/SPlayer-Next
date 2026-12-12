@@ -321,6 +321,8 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
+        <LiquidGlassSlider v-model="opacityVal" compact :show-hint="false" />
+
         <!-- 无级透明度调节 -->
         <div class="flex items-center gap-3 px-1">
           <span class="w-9 shrink-0 text-right text-xs tabular-nums text-on-surface-variant/75">
