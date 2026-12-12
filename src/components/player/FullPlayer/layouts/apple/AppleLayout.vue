@@ -235,17 +235,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.landscape-immersive-bg {
-  overflow: hidden;
-  border-radius: 0 24px 24px 0;
-  mask-image: linear-gradient(to right, black 0%, black 45%, transparent 100%);
-}
-
-.landscape-immersive-bg :deep(img) {
-  transform: scale(1.08);
-  filter: saturate(1.15) brightness(0.72) blur(2px);
-}
-
 .portrait-cover-stage {
   position: relative;
   width: min(86vw, 46vh);

@@ -212,7 +212,6 @@ declare module 'vue' {
     IconSpAmForward: typeof import('~icons/sp/am-forward')['default']
     IconSpAmAirdrop: typeof import('~icons/sp/am-airdrop')['default']
     IconSpAmKaraoke: typeof import('~icons/sp/am-karaoke')['default']
-    IconSpAmTranslate: typeof import('~icons/sp/am-translate')['default']
     IconSpAmLyrics: typeof import('~icons/sp/am-lyrics')['default']
     IconSpAmLyricsActive: typeof import('~icons/sp/am-lyrics-active')['default']
     IconSpAmPause: typeof import('~icons/sp/am-pause')['default']
